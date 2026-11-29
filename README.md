@@ -16,32 +16,36 @@ This is an independent, non-official app. It is not affiliated with, endorsed by
 
 ## Why this exists
 
-Two things are genuinely awkward today if you shoot Fujifilm and edit on an iPhone:
+Straight out of camera is the whole point of shooting Fujifilm: pick a simulation, press the shutter, the colour is already right. That advantage quietly collapses once the phone becomes your camera roll:
 
-1. **Tethering is wireless only.** The official app connects over Wi-Fi. It works, but it is not something you want for a long session, and no official path exists for USB on iPhone.
-2. **Changing film simulation after the fact needs a computer.** X RAW Studio hands the RAF back to the camera so the camera's own X-Processor renders it — but only on macOS/Windows. On iOS there was nothing.
+* **Tethering to an iPhone is wireless only.** No wired option exists at all.
+* **Changing the simulation afterwards needs a computer.** X RAW Studio works by handing the RAF back to the body so the camera's own processor renders it — and that is macOS/Windows only.
 
-LiveTether does both over a plain USB-C cable. Everything runs on-device: no account, no cloud, no analytics, no network permission needed.
+LiveTether closes both gaps over a plain USB-C cable, on-device: no account, no cloud, no analytics, no network permission needed.
+
+* **Tethering keeps the camera's own JPEG.** Press the shutter and the file the camera rendered lands in the Photos app — no re-encode and no "phone processing", because there is nothing to process.
+* **Late simulation changes are still rendered by the camera.** The app uploads the RAF back to the body, patches four bytes of its conversion profile, and lets the X-Processor render. No filter, no parameter guessing.
+* **Live Photos and watermarks exist for sharing.** They are conveniences on top of the above, not the reason the app exists.
 
 ## What it does
 
-### 1. USB-C tethering → photos land in the library immediately
+### 1. USB-C tethering → the camera's own JPEG lands in the library
 
-* Plug the camera in, set **USB TETHER SHOOTING AUTO**. Press the shutter on the camera (or in the app) — the photo is pulled over USB and saved to the photo library, with a **developed** still (constrained auto tone adjustment) or a **Live Photo**.
-* Fujifilm bodies do not record Live Photos. This app synthesises the motion: the still frame is used as the base, a 2-second slow camera move is rendered, both files are stamped with the same UUID (`MakerApple[17]` on the still, `com.apple.quicktime.content.identifier` on the movie) and submitted together as `.photo` + `.pairedVideo`.
-* The dynamic part is therefore a *camera move*, not the real moment before/after the shutter — the camera never recorded it. The app does not pretend otherwise.
-* Camera videos are different: the motion is real footage. The video path trims a 2–3 second window, writes a matching still, and injects the `still-image-time` metadata track so playback freezes on the right frame.
+* Set the body to **USB TETHER SHOOTING AUTO**, plug it in, press the shutter — the file is pulled over USB and saved to the photo library as-is.
+* It polls the card every 1.5 s instead of waiting for the body to announce a new object, so it also works on bodies that stay quiet.
+* Reconnects by itself after a camera sleep or a replug (staged retries at 1.5 / 4 / 8 / 12 s).
+* Optional: keep a copy of the RAF too, so the shot can be re-simulated later.
 
 ### 2. In-camera RAW film simulation, on iOS
 
-Shoot RAW, then decide the film simulation later — rendered by the camera itself, not approximated with a filter.
+Shoot RAW, decide the look later — rendered by the camera itself, not approximated with a filter.
 
 ```
 0x900C SendObjectInfo   ObjectInfo { format: 0xF802, name: "FUP_FILE.dat" }
-0x900D SendObject2      the RAF bytes
+0x900D SendObject2      the RAF bytes (~55 MB, ≈1.5 s)
 0x1015 GetDevicePropValue 0xD185   → 629-byte conversion profile
         patch exactly 4 bytes: FilmSimulation at 0x201 + 7*4
-0x1016 SetDevicePropValue 0xD185   → write back (accepted at 629 or 632 bytes)
+0x1016 SetDevicePropValue 0xD185   → write back
 0x1016 SetDevicePropValue 0xD183   → 1 = full size, 0 = 640×480 thumbnail
 0x1007 GetObjectHandles  →  0x1009 GetObject  →  JPEG
 ```
@@ -52,7 +56,13 @@ Because only the simulation cell is touched, the rest of the recipe (dynamic ran
 
 Measured on an X-M5: ~1.5 s upload + ~0.7 s render per frame. Re-rendering the *same* simulation reproduces the camera's own embedded JPEG to within a mean absolute difference of **0.32/255**.
 
-The preview is also rendered by the camera (thumbnail mode), so what you see while switching simulations is pixel-identical to what gets saved — no "preview looked different" surprise.
+The preview is also rendered by the camera (thumbnail mode), so what you see while switching simulations is what gets saved.
+
+### 3. For sharing: Live Photos and watermarks
+
+* **Stills can become Live Photos.** Fujifilm bodies do not record Live Photos, so the app synthesises the motion (a 2-second camera move from the still) and says so in its own UI. Both files get the same UUID — `MakerApple[17]` on the still, `com.apple.quicktime.content.identifier` on the movie — and are submitted as `.photo` + `.pairedVideo`.
+* **Videos are different:** the motion is real footage. Trim 2–3 s and the export gets a `still-image-time` metadata track, so long-press playback freezes on the frame you picked.
+* **Watermark layouts** for posting, drawn in the final colour space before the single encode.
 
 ## Screens
 

@@ -1,0 +1,93 @@
+name: Compatibility report (another body)
+description: Tell me whether this works on a body other than the X-M5. This is the most useful report there is.
+title: "[compat] <body> — works / does not work"
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only the X-M5 (fw 1.30) has been verified. Reports from other bodies are exactly what this project needs.
+        Please fill in the fields below — a report without body + firmware + USB mode cannot be acted on.
+
+  - type: dropdown
+    id: body
+    attributes:
+      label: Camera body
+      options:
+        - X-M5
+        - X-T5
+        - X-T50
+        - X-T4
+        - X-T3
+        - X-S20
+        - X-S10
+        - X-H2
+        - X-H2S
+        - X100VI
+        - X100V
+        - X-E5
+        - X-Pro3
+        - GFX (please say which in the notes)
+        - Other (say which in the notes)
+    validations:
+      required: true
+
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version
+      description: Camera menu → Setup → User Setting → Firmware version
+      placeholder: "e.g. 1.30"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: feature
+    attributes:
+      label: Which feature did you try?
+      options:
+        - USB-C tethering (photos land in the library)
+        - In-camera film simulation from a RAF
+        - Both
+        - Card import / other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: usbmode
+    attributes:
+      label: Camera USB mode at the time
+      options:
+        - USB TETHER SHOOTING AUTO
+        - USB CARD READER
+        - USB RAW CONV./BACKUP RESTORE
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: ios
+    attributes:
+      label: iPhone model + iOS version
+      placeholder: "e.g. iPhone 15 Pro, iOS 27.0"
+
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened
+      description: |
+        For the film-simulation feature, the useful detail is *where* it stops.
+        The app logs a PTP response code for each step — e.g. `0x2002` at the
+        profile read means the body refused the RAF, `0x2019` usually means a
+        stale session (unplug and replug).
+      placeholder: |
+        e.g. Upload finished, then reading 0xD185 returned 0x2002.
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Protocol log (optional but very helpful)
+      description: Settings → Diagnostics → protocol log, then use the share button.
+      render: text

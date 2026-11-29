@@ -1,0 +1,51 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what actually happened.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - USB-C tethering (connection / auto-import)
+        - RAW film simulation
+        - Live Photo (photo → Live, or video → Live)
+        - Watermark
+        - Library / RAW archive
+        - Settings / localisation
+        - Build / signing
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "iPhone 15 Pro · iOS 27.0 · X-M5 fw 1.30 · USB RAW CONV. mode · Xcode 27.1"
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Debug log
+      description: Settings → Diagnostics → protocol log → share. Paste the relevant part.
+      render: text
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I re-signed / reinstalled after the 7-day free certificate expired
+        - label: I tried unplugging and replugging the camera (a stale ImageCaptureCore session makes the camera invisible)
+        - label: I am on Xcode 27 or newer
