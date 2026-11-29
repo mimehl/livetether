@@ -21,8 +21,8 @@ enum Transport: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .usb:  return "USB-C"
-        case .wifi: return "Wi-Fi"
+        case .usb:  return String(localized: "USB-C")
+        case .wifi: return String(localized: "Wi-Fi")
         }
     }
 
@@ -37,11 +37,9 @@ enum Transport: String, CaseIterable, Identifiable {
     var setupHint: String {
         switch self {
         case .usb:
-            return "用数据线把相机接到手机。相机菜单 → 连接设置 → USB 模式选「USB CARD READER」，照片和视频都能导。注意 tether（联机拍摄）模式 iOS 看不到相机，那是给电脑端 X Acquire 用的。"
+            return String(localized: "用数据线把相机接到手机。相机菜单 → 连接设置 → USB 模式选「USB CARD READER」，照片和视频都能导。注意 tether（联机拍摄）模式 iOS 看不到相机，那是给电脑端 X Acquire 用的。")
         case .wifi:
-            return """
-            按 SDK 手册准备机身：① 手机到「系统设置 → 无线局域网」加入相机热点（FUJIFILM-xxxx）；② 机身进入无线通信／遥控，首次连接屏幕弹确认时按 OK；③ 到「设置 → Wi-Fi 连接」点「扫描相机」自动找，扫不到就填机身「信息」里显示的 IP。SDK 电脑端的「无线联机拍摄固定」是另一套 PTP/IP，本 App 暂不支持。
-            """
+            return String(localized: "按 SDK 手册准备机身：① 手机到「系统设置 → 无线局域网」加入相机热点（FUJIFILM-xxxx）；② 机身进入无线通信／遥控，首次连接屏幕弹确认时按 OK；③ 到「设置 → Wi-Fi 连接」点「扫描相机」自动找，扫不到就填机身「信息」里显示的 IP。SDK 电脑端的「无线联机拍摄固定」是另一套 PTP/IP，本 App 暂不支持。")
         }
     }
 }
@@ -65,17 +63,17 @@ enum LiveViewSize: Int, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .large:  return "大"
-        case .medium: return "中"
-        case .small:  return "小"
+        case .large:  return String(localized: "大")
+        case .medium: return String(localized: "中")
+        case .small:  return String(localized: "小")
         }
     }
 
     var detail: String {
         switch self {
-        case .large:  return "约 1024 宽 · 最清晰，帧率最低"
-        case .medium: return "约 640 宽 · 清晰度和流畅度折中"
-        case .small:  return "约 320 宽 · 最流畅，放大看会糊"
+        case .large:  return String(localized: "约 1024 宽 · 最清晰，帧率最低")
+        case .medium: return String(localized: "约 640 宽 · 清晰度和流畅度折中")
+        case .small:  return String(localized: "约 320 宽 · 最流畅，放大看会糊")
         }
     }
 
@@ -100,10 +98,10 @@ enum CameraLinkState: Equatable {
 
     var label: String {
         switch self {
-        case .idle:               return "未连接"
-        case .connecting:         return "连接中…"
+        case .idle:               return String(localized: "未连接")
+        case .connecting:         return String(localized: "连接中…")
         case .handshaking(let s): return "准备：\(s)"
-        case .ready:              return "已连接"
+        case .ready:              return String(localized: "已连接")
         case .failed(let s):      return "连接失败：\(s)"
         }
     }

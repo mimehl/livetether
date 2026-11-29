@@ -68,13 +68,13 @@ enum FujiError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notConnected:
-            return "还没连上相机。USB-C 请检查数据线；Wi-Fi 请先让手机与相机处于同一网络，再到设置页扫描或填写相机 IP。"
+            return String(localized: "还没连上相机。USB-C 请检查数据线；Wi-Fi 请先让手机与相机处于同一网络，再到设置页扫描或填写相机 IP。")
         case .connectTimeout:
-            return "连接超时（无线遥控默认端口 55740）。请确认手机与相机在同一 Wi-Fi、机身处于无线通信模式；机身指示灯橙色闪烁表示它正在等软件连接。"
+            return String(localized: "连接超时（无线遥控默认端口 55740）。请确认手机与相机在同一 Wi-Fi、机身处于无线通信模式；机身指示灯橙色闪烁表示它正在等软件连接。")
         case .handshakeStep(let step, let detail):
             return "握手失败于「\(step)」：\(detail)"
         case .registrationRejected:
-            return "相机拒绝注册。请查看机身屏幕，如果有提示请按 OK 允许连接；也可能需要在机身菜单里清除已注册设备后重试。"
+            return String(localized: "相机拒绝注册。请查看机身屏幕，如果有提示请按 OK 允许连接；也可能需要在机身菜单里清除已注册设备后重试。")
         case .wifiConnectFailed(let host, let port, let detail):
             return """
             连不上 \(host):\(port)。
@@ -99,28 +99,28 @@ enum FujiError: LocalizedError {
         case .malformedFrame(let detail):
             return "报文解析失败：\(detail)"
         case .cameraBusy:
-            return "相机忙，请稍后重试。"
+            return String(localized: "相机忙，请稍后重试。")
         case .imageDecodeFailed:
-            return "图片解码失败。可处理 JPEG / HEIF；直出类预设会把 RAF 换成内嵌全尺寸 JPEG，「纯净原片」则保持 .RAF 原件（iOS 18 只认未压缩 RAW，压缩 RAW 本体解不开）。如果仍失败，请在机身「图像质量」里改成 FINE 或 RAW+JPEG 再试。"
+            return String(localized: "图片解码失败。可处理 JPEG / HEIF；直出类预设会把 RAF 换成内嵌全尺寸 JPEG，「纯净原片」则保持 .RAF 原件（iOS 18 只认未压缩 RAW，压缩 RAW 本体解不开）。如果仍失败，请在机身「图像质量」里改成 FINE 或 RAW+JPEG 再试。")
         case .photoLibraryDenied:
-            return "没有相册写入权限。请到「设置 → FujiLive → 照片」里允许添加照片。"
+            return String(localized: "没有相册写入权限。请到「设置 → FujiLive → 照片」里允许添加照片。")
         case .writeFailed(let detail):
             return "写入失败：\(detail)"
         case .cancelled:
-            return "操作已取消。"
+            return String(localized: "操作已取消。")
 
         case .usbNotFound:
             return "没发现 USB 相机。请确认 ① 用数据线而不是充电线；② 相机已开机；③ 相机菜单 → 连接设置 → USB 模式已选「USB CARD READER」或「USB TETHER SHOOTING AUTO」。\n\n如果刚插着线切过模式，先拔掉再插一次——相机切模式时会重新枚举 USB 设备。"
         case .usbPermissionDenied:
-            return "没有获得访问外部相机的权限。请到「设置 → FujiLive → 相机」里打开开关，然后重新连接。"
+            return String(localized: "没有获得访问外部相机的权限。请到「设置 → FujiLive → 相机」里打开开关，然后重新连接。")
         case .usbSessionFailed(let detail):
             return "打开相机会话失败：\(detail)"
         case .usbEmptyCatalog:
-            return "连上了相机，但一张照片都没读到。常见原因：存储卡是空的、相机刚切到 USB 模式还在初始化，或者首次连接的系统授权弹窗还没点「允许」。稍等几秒重新连接一次通常就好了。"
+            return String(localized: "连上了相机，但一张照片都没读到。常见原因：存储卡是空的、相机刚切到 USB 模式还在初始化，或者首次连接的系统授权弹窗还没点「允许」。稍等几秒重新连接一次通常就好了。")
         case .usbTimeout:
-            return "相机长时间没有响应，已中止本次操作。拔插一次数据线再试。"
+            return String(localized: "相机长时间没有响应，已中止本次操作。拔插一次数据线再试。")
         case .usbNoThumbnail:
-            return "这张照片没有缩略图。直接点开它仍然可以生成 Live 图。"
+            return String(localized: "这张照片没有缩略图。直接点开它仍然可以生成 Live 图。")
         case .usbReadIncomplete(let got, let expect):
             return "照片没下完：只收到 \(got) / \(expect) 字节。多半是线材接触不良，换一根数据线试试。"
         case .videoUnsupported(let detail):
@@ -130,7 +130,7 @@ enum FujiError: LocalizedError {
         case .fileImportFailed(let detail):
             return "读取文件失败：\(detail)\n\n如果文件在 iCloud Drive 上还没下载到本机，先在「文件」App 里点一下它，等下载完再试。"
         case .fileNothingUsable:
-            return "选中的文件里没有能处理的内容。支持 JPEG / HEIC 照片、RAF / DNG 等 RAW，以及 MOV / MP4 视频。"
+            return String(localized: "选中的文件里没有能处理的内容。支持 JPEG / HEIC 照片、RAF / DNG 等 RAW，以及 MOV / MP4 视频。")
         case .rawUnsupported(let count):
             return "这 \(count) 个 RAW 没能取出内嵌预览。\n\n系统相册只认「未压缩 RAW」，所以本 app 读的是 RAW 里那张全分辨率 JPEG（画质等同机身直出）。取不到通常是文件不完整，或者机型用了少见的封装。可以试试：重新从卡里拷一份、在机身把「RAW 录制类型」改成「无压缩」，或直接拍 FINE 质量的 JPEG。"
         case .rawNoPreview(let detail):
@@ -160,7 +160,7 @@ enum FujiError: LocalizedError {
             而不是快门不能用 —— 正常路径在 0.5 秒左右就会出图。
             """
         case .tetherObjectGone:
-            return "一个缓冲对象已经不存在了（相机侧已移除），已跳过。"
+            return String(localized: "一个缓冲对象已经不存在了（相机侧已移除），已跳过。")
         case .tetherShutterNoAnswer(let detail):
             return """
             相机没有回应快门命令。

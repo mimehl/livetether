@@ -27,17 +27,17 @@ enum VideoSegmentAnchor: String, CaseIterable, Codable, Identifiable {
 
     var title: String {
         switch self {
-        case .tail:   return "结尾"
-        case .head:   return "开头"
-        case .middle: return "中间"
+        case .tail:   return String(localized: "结尾")
+        case .head:   return String(localized: "开头")
+        case .middle: return String(localized: "中间")
         }
     }
 
     var detail: String {
         switch self {
-        case .tail:   return "从视频结尾往前数，适合记录「动作的收尾」"
-        case .head:   return "从视频开头往后数，适合记录「起手第一下」"
-        case .middle: return "取正中一段，适合整段里最稳的那几秒"
+        case .tail:   return String(localized: "从视频结尾往前数，适合记录「动作的收尾」")
+        case .head:   return String(localized: "从视频开头往后数，适合记录「起手第一下」")
+        case .middle: return String(localized: "取正中一段，适合整段里最稳的那几秒")
         }
     }
 }
@@ -54,19 +54,19 @@ enum VideoCoverAnchor: String, CaseIterable, Codable, Identifiable {
 
     var title: String {
         switch self {
-        case .start:     return "起点"
-        case .middle:    return "中点"
-        case .end:       return "结尾"
-        case .beforeEnd: return "结束前"
+        case .start:     return String(localized: "起点")
+        case .middle:    return String(localized: "中点")
+        case .end:       return String(localized: "结尾")
+        case .beforeEnd: return String(localized: "结束前")
         }
     }
 
     var detail: String {
         switch self {
-        case .start:     return "相册里显示片段第一帧，长按接着往后播"
-        case .middle:    return "和 iPhone 原生 Live 图最像，前后都有动态"
-        case .end:       return "相册里显示最后一帧，也是最常用来「定格收尾画面」的选择"
-        case .beforeEnd: return "相册里显示离结束还差一点点的那一帧"
+        case .start:     return String(localized: "相册里显示片段第一帧，长按接着往后播")
+        case .middle:    return String(localized: "和 iPhone 原生 Live 图最像，前后都有动态")
+        case .end:       return String(localized: "相册里显示最后一帧，也是最常用来「定格收尾画面」的选择")
+        case .beforeEnd: return String(localized: "相册里显示离结束还差一点点的那一帧")
         }
     }
 }

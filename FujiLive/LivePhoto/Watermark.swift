@@ -37,27 +37,27 @@ enum WatermarkStyle: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .minimal:  return "极简单行"
-        case .bar:      return "信息条"
-        case .brand:    return "富士字标"
-        case .polaroid: return "拍立得"
-        case .card:     return "EXIF 卡片"
-        case .gallery:  return "画廊白框"
-        case .film:     return "胶片齿孔"
-        case .date:     return "日期戳"
+        case .minimal:  return String(localized: "极简单行")
+        case .bar:      return String(localized: "信息条")
+        case .brand:    return String(localized: "富士字标")
+        case .polaroid: return String(localized: "拍立得")
+        case .card:     return String(localized: "EXIF 卡片")
+        case .gallery:  return String(localized: "画廊白框")
+        case .film:     return String(localized: "胶片齿孔")
+        case .date:     return String(localized: "日期戳")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .minimal:  return "角上一行小字，最不打扰"
-        case .bar:      return "半透明黑条 + 等宽白字，两行"
-        case .brand:    return "白底居中品牌标 + Shot on，官方发布味"
-        case .polaroid: return "下方留白边，签名居中"
-        case .card:     return "照片下独立信息卡，作品标签"
-        case .gallery:  return "四周留白，最克制"
-        case .film:     return "上下黑边加齿孔，强氛围"
-        case .date:     return "橙色数码日期，复古卡片机"
+        case .minimal:  return String(localized: "角上一行小字，最不打扰")
+        case .bar:      return String(localized: "半透明黑条 + 等宽白字，两行")
+        case .brand:    return String(localized: "白底居中品牌标 + Shot on，官方发布味")
+        case .polaroid: return String(localized: "下方留白边，签名居中")
+        case .card:     return String(localized: "照片下独立信息卡，作品标签")
+        case .gallery:  return String(localized: "四周留白，最克制")
+        case .film:     return String(localized: "上下黑边加齿孔，强氛围")
+        case .date:     return String(localized: "橙色数码日期，复古卡片机")
         }
     }
 
@@ -85,12 +85,12 @@ enum WatermarkFont: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .mono:    return "等宽"
-        case .sans:    return "黑体"
-        case .serif:   return "宋体"
-        case .kai:     return "楷体"
-        case .rounded: return "圆体"
-        case .script:  return "手写"
+        case .mono:    return String(localized: "等宽")
+        case .sans:    return String(localized: "黑体")
+        case .serif:   return String(localized: "宋体")
+        case .kai:     return String(localized: "楷体")
+        case .rounded: return String(localized: "圆体")
+        case .script:  return String(localized: "手写")
         }
     }
 }
@@ -104,9 +104,9 @@ enum WatermarkInk: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .auto:  return "自动"
-        case .white: return "白"
-        case .black: return "黑"
+        case .auto:  return String(localized: "自动")
+        case .white: return String(localized: "白")
+        case .black: return String(localized: "黑")
         }
     }
 }
@@ -121,10 +121,10 @@ enum WatermarkCorner: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .bottomRight: return "右下"
-        case .bottomLeft:  return "左下"
-        case .topRight:    return "右上"
-        case .topLeft:     return "左上"
+        case .bottomRight: return String(localized: "右下")
+        case .bottomLeft:  return String(localized: "左下")
+        case .topRight:    return String(localized: "右上")
+        case .topLeft:     return String(localized: "左上")
         }
     }
 }

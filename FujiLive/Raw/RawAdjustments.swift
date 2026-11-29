@@ -63,20 +63,20 @@ enum RawSimID: String, CaseIterable, Codable, Identifiable {
     /// 列表卡片上的一行小字：说清楚这个近似「偏哪边」，别让用户以为和机内一模一样。
     var hint: String {
         switch self {
-        case .provia:         return "中性基准 · 最接近原色"
-        case .velvia:         return "高饱和 · 高对比 · 风光色"
-        case .astia:          return "柔和 · 肤色优先"
-        case .classicChrome:  return "低饱和 · 偏冷 · 纪实感"
-        case .classicNeg:     return "高对比 · 暗部偏暖"
-        case .proNegStandard: return "低饱和 · 肤色自然"
-        case .proNegHigh:     return "低饱和 · 反差略高"
-        case .eterna:         return "电影感 · 低饱和 · 平高光"
-        case .acros:          return "黑白高反差 · 细腻灰阶"
-        case .monochrome:     return "标准黑白 · 偏中性"
-        case .sepia:          return "棕褐单色 · 复古"
-        case .nostalgicNeg:   return "琥珀色 · 暖调怀旧"
-        case .bleachBypass:   return "高反差 · 低饱和电影感"
-        case .realaAce:       return "均衡 · 亮部自然"
+        case .provia:         return String(localized: "中性基准 · 最接近原色")
+        case .velvia:         return String(localized: "高饱和 · 高对比 · 风光色")
+        case .astia:          return String(localized: "柔和 · 肤色优先")
+        case .classicChrome:  return String(localized: "低饱和 · 偏冷 · 纪实感")
+        case .classicNeg:     return String(localized: "高对比 · 暗部偏暖")
+        case .proNegStandard: return String(localized: "低饱和 · 肤色自然")
+        case .proNegHigh:     return String(localized: "低饱和 · 反差略高")
+        case .eterna:         return String(localized: "电影感 · 低饱和 · 平高光")
+        case .acros:          return String(localized: "黑白高反差 · 细腻灰阶")
+        case .monochrome:     return String(localized: "标准黑白 · 偏中性")
+        case .sepia:          return String(localized: "棕褐单色 · 复古")
+        case .nostalgicNeg:   return String(localized: "琥珀色 · 暖调怀旧")
+        case .bleachBypass:   return String(localized: "高反差 · 低饱和电影感")
+        case .realaAce:       return String(localized: "均衡 · 亮部自然")
         }
     }
 

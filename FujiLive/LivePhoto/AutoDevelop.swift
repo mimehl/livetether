@@ -39,19 +39,19 @@ enum DevelopStrength: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .off:      return "关"
-        case .light:    return "轻"
-        case .standard: return "标准"
-        case .strong:   return "强"
+        case .off:      return String(localized: "关")
+        case .light:    return String(localized: "轻")
+        case .standard: return String(localized: "标准")
+        case .strong:   return String(localized: "强")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .off:      return "只分析不动手，等同于原图直存"
-        case .light:    return "默认。只补明显不足的地方"
-        case .standard: return "按上限的一半处理"
-        case .strong:   return "顶到硬上限，仍然不碰色彩"
+        case .off:      return String(localized: "只分析不动手，等同于原图直存")
+        case .light:    return String(localized: "默认。只补明显不足的地方")
+        case .standard: return String(localized: "按上限的一半处理")
+        case .strong:   return String(localized: "顶到硬上限，仍然不碰色彩")
         }
     }
 

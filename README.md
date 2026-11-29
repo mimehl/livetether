@@ -122,6 +122,19 @@ Reports for other bodies are the most useful contribution this project can recei
 * RAW conversion is power hungry; the camera disables power saving in that mode. Batch conversion warns below 25% battery.
 * UI is Chinese only for now.
 
+## Languages
+
+English and Simplified Chinese (简体中文). The UI ships as a String Catalog ([`FujiLive/Localizable.xcstrings`](FujiLive/Localizable.xcstrings), 596 entries) with Chinese as the source language.
+
+| English | 中文 |
+|---|---|
+| ![en](docs/images/en/raw.png) | ![zh](docs/images/en/raw-zh.png) |
+
+Adding a language means adding one column in the catalog — no code changes. Two notes if you do:
+
+* Strings that come back as `String` (enum titles, error descriptions, toast text) are wrapped in `String(localized:)`; SwiftUI `Text("…")` literals are picked up automatically because the Chinese text is the key.
+* Interpolated strings are intentionally still Chinese-only in a few dynamic messages (they need format-specifier conversion); see CONTRIBUTING.
+
 ## Privacy
 
 No network, no account, no telemetry. The app only *adds* to the photo library — it never reads or deletes existing photos. RAW archiving keeps the most recent 40 files inside the app sandbox; Settings → Storage can clear it at any time. See [SECURITY.md](SECURITY.md).
