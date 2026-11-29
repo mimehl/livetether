@@ -84,7 +84,7 @@ struct PTPIPFrame: Sendable {
     /// 从长度前缀之后的 body 解析
     init(body: Data) throws {
         guard body.count >= 8 else {
-            throw FujiError.malformedFrame("body 只有 \(body.count) 字节，不足 8")
+            throw FujiError.malformedFrame(String(localized: "body 只有 \(body.count) 字节，不足 8"))
         }
         self.index = body.leUInt16(0)
         self.type = body.leUInt16(2)

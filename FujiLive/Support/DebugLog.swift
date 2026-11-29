@@ -99,7 +99,7 @@ final class DebugLog: ObservableObject, @unchecked Sendable {
     func beginSession() {
         let v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
         let b = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"
-        add("===== 启动 v\(v)(\(b)) · \(UIDevice.current.systemName) \(UIDevice.current.systemVersion) · \(UIDevice.current.model) =====")
+        add(String(localized: "===== 启动 v\(v)(\(b)) · \(UIDevice.current.systemName) \(UIDevice.current.systemVersion) · \(UIDevice.current.model) ====="))
     }
 
     func clear() {        queue.async {

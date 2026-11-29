@@ -1,6 +1,91 @@
 {
   "sourceLanguage": "zh-Hans",
   "strings": {
+    " · %@ · 未转 JPEG": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · %@ · Not converted to JPEG"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · %@ · 未转 JPEG"
+          }
+        }
+      }
+    },
+    " · %@ 张": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · %@ photos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · %@ 张"
+          }
+        }
+      }
+    },
+    " · %@ 张 RAW": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · %@ RAW photos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · %@ 张 RAW"
+          }
+        }
+      }
+    },
+    " · %@ 段视频": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · %@ videos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · %@ 段视频"
+          }
+        }
+      }
+    },
+    " · 重开 0x101C→%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · Reopened 0x101C→%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · 重开 0x101C→%@"
+          }
+        }
+      }
+    },
     "%.1f 秒": {
       "extractionState": "manual",
       "localizations": {
@@ -14,6 +99,516 @@
           "stringUnit": {
             "state": "translated",
             "value": "%.1f 秒"
+          }
+        }
+      }
+    },
+    "%@ · PTP 已通 · 存储卡为空": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · PTP connected · Memory card empty"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · PTP 已通 · 存储卡为空"
+          }
+        }
+      }
+    },
+    "%@ · RAW 转换模式": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · RAW conversion mode"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · RAW 转换模式"
+          }
+        }
+      }
+    },
+    "%@ · TETHER 模式（相机不暴露存储卡）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · TETHER mode (camera does not expose memory card)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · TETHER 模式（相机不暴露存储卡）"
+          }
+        }
+      }
+    },
+    "%@ · 原件已留在 App 内": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Original kept in the app"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 原件已留在 App 内"
+          }
+        }
+      }
+    },
+    "%@ · 正在自动重连（%lld/%lld）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Auto-reconnecting (%lld/%lld)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 正在自动重连（%lld/%lld）"
+          }
+        }
+      }
+    },
+    "%@ 个格式不支持": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ unsupported formats"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 个格式不支持"
+          }
+        }
+      }
+    },
+    "%@ 头部记录的预览长度超出文件大小。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview length recorded in the %@ header exceeds the file size."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 头部记录的预览长度超出文件大小。"
+          }
+        }
+      }
+    },
+    "%@ 已存": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ saved"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 已存"
+          }
+        }
+      }
+    },
+    "%@ 已存到相册": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ saved to Photos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 已存到相册"
+          }
+        }
+      }
+    },
+    "%@ 已生成 Live 图": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Live Photo generated"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 已生成 Live 图"
+          }
+        }
+      }
+    },
+    "%@ 张 RAF 原件已保留 · 可在设置里导出": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ RAF originals kept · Export them in Settings"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 张 RAF 原件已保留 · 可在设置里导出"
+          }
+        }
+      }
+    },
+    "%@ 张 RAW 取不到预览": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot get a preview for %@ RAW photos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 张 RAW 取不到预览"
+          }
+        }
+      }
+    },
+    "%@ 张失败": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 张失败"
+          }
+        }
+      }
+    },
+    "%@ 张已落地": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ saved locally"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 张已落地"
+          }
+        }
+      }
+    },
+    "%@ 未知": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ unknown"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 未知"
+          }
+        }
+      }
+    },
+    "%@ 段视频失败": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ videos failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 段视频失败"
+          }
+        }
+      }
+    },
+    "%@ 段视频已出图": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images generated for %@ videos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 段视频已出图"
+          }
+        }
+      }
+    },
+    "%@/%lld · 相机正在逐张渲染": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/%lld · Camera is rendering frame by frame"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/%lld · 相机正在逐张渲染"
+          }
+        }
+      }
+    },
+    "%@修 · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ edited · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@修 · %@"
+          }
+        }
+      }
+    },
+    "%@模式不录视频 · 需要动态请切到「Live 图」": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ mode does not record video · Switch to \"Live Photo\" for motion"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@模式不录视频 · 需要动态请切到「Live 图」"
+          }
+        }
+      }
+    },
+    "%@（偏移 %@，剩余 %lld 字节）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (offset %@, %lld bytes left)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@（偏移 %@，剩余 %lld 字节）"
+          }
+        }
+      }
+    },
+    "%@，%lld 秒内没有产生新照片": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, no new photo was taken within %lld seconds"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@，%lld 秒内没有产生新照片"
+          }
+        }
+      }
+    },
+    "%@：取景流已关，PTP 会话保留": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: live view stream closed, PTP session kept"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：取景流已关，PTP 会话保留"
+          }
+        }
+      }
+    },
+    "%@：取景流没关上（相机仍忙），下次连接会先收尾": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: live view stream did not close (camera still busy); it will be closed on the next connection"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：取景流没关上（相机仍忙），下次连接会先收尾"
+          }
+        }
+      }
+    },
+    "%@：相机里找不到这个文件": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: this file is not found on the camera"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@：相机里找不到这个文件"
+          }
+        }
+      }
+    },
+    "%lld 张 · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 张 · %@"
+          }
+        }
+      }
+    },
+    "%lld 张可选": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos selectable"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 张可选"
+          }
+        }
+      }
+    },
+    "%lld 张已按 %@ 出片": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos developed with %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 张已按 %@ 出片"
+          }
+        }
+      }
+    },
+    "%lld 段同框 · 画幅自适应": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld clips in one frame · Adaptive aspect ratio"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 段同框 · 画幅自适应"
+          }
+        }
+      }
+    },
+    "%lld 段拼接 Live 图": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live Photo stitched from %lld clips"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 段拼接 Live 图"
           }
         }
       }
@@ -171,6 +766,23 @@
         }
       }
     },
+    "===== 启动 v%@(%@) · %@ %@ · %@ =====": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "===== Launch v%@(%@) · %@ %@ · %@ ====="
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "===== 启动 v%@(%@) · %@ %@ · %@ ====="
+          }
+        }
+      }
+    },
     "AVAssetWriter 启动失败": {
       "extractionState": "manual",
       "localizations": {
@@ -205,6 +817,23 @@
         }
       }
     },
+    "GetDeviceInfo 失败：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GetDeviceInfo failed: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GetDeviceInfo 失败：%@"
+          }
+        }
+      }
+    },
     "GetDeviceInfo 没拿到，但 GetStorageIDs 成功 —— PTP 通道仍然可用": {
       "extractionState": "manual",
       "localizations": {
@@ -218,6 +847,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "GetDeviceInfo 没拿到，但 GetStorageIDs 成功 —— PTP 通道仍然可用"
+          }
+        }
+      }
+    },
+    "GetDeviceInfo(0x1001) → %@，数据 %lldB": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GetDeviceInfo(0x1001) → %@, data %lldB"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GetDeviceInfo(0x1001) → %@，数据 %lldB"
+          }
+        }
+      }
+    },
+    "GetStorageIDs 失败：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GetStorageIDs failed: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GetStorageIDs 失败：%@"
           }
         }
       }
@@ -613,6 +1276,40 @@
         }
       }
     },
+    "VendorExtension 描述「%@」": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VendorExtension description \"%@\""
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VendorExtension 描述「%@」"
+          }
+        }
+      }
+    },
+    "VendorExtension 版本 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VendorExtension version %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VendorExtension 版本 %@"
+          }
+        }
+      }
+    },
     "Wi-Fi 连接": {
       "extractionState": "manual",
       "localizations": {
@@ -660,6 +1357,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "X-M5 不接受电脑端的录制指令（设备信息里没有 0x9020/0x9021）。把机身档位放到「视频」，直接在机身上按录制键；停止后 app 会取回这段 MOV，并按「视频 → Live 图」的预设自动出图。"
+          }
+        }
+      }
+    },
+    "array16 长度非法（%@）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid array16 length (%@)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "array16 长度非法（%@）"
+          }
+        }
+      }
+    },
+    "body 只有 %lld 字节，不足 8": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "body has only %lld bytes, fewer than 8"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "body 只有 %lld 字节，不足 8"
           }
         }
       }
@@ -987,6 +1718,23 @@
         }
       }
     },
+    "⚠️ 数据在这里断掉：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ Data ends here: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠️ 数据在这里断掉：%@"
+          }
+        }
+      }
+    },
     "「拍完手机里自动就有」只有两条路：": {
       "extractionState": "manual",
       "localizations": {
@@ -1174,6 +1922,23 @@
         }
       }
     },
+    "两次快照（%lld 条）没有差异 —— 这台固件不上报机身姿态，竖拍只能手动旋转。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two snapshots (%lld entries) show no difference — this firmware does not report camera body orientation, so portrait shots can only be rotated manually."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "两次快照（%lld 条）没有差异 —— 这台固件不上报机身姿态，竖拍只能手动旋转。"
+          }
+        }
+      }
+    },
     "中": {
       "extractionState": "manual",
       "localizations": {
@@ -1272,6 +2037,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "临时文件已清理"
+          }
+        }
+      }
+    },
+    "事件 %lld 个": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld events"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "事件 %lld 个"
           }
         }
       }
@@ -1395,6 +2177,40 @@
         }
       }
     },
+    "从相册读取失败：%@。如果这段视频存在 iCloud 上，先在「照片」里打开一次让它下载到本机。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to read from Photos: %@. If this video is in iCloud, open it once in Photos to download it to this device."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从相册读取失败：%@。如果这段视频存在 iCloud 上，先在「照片」里打开一次让它下载到本机。"
+          }
+        }
+      }
+    },
+    "从相册读取失败：%@。存在 iCloud 上的话，先在「照片」里打开一次。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to read from Photos: %@. If it is in iCloud, open it once in Photos first."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从相册读取失败：%@。存在 iCloud 上的话，先在「照片」里打开一次。"
+          }
+        }
+      }
+    },
     "从相册读取视频": {
       "extractionState": "manual",
       "localizations": {
@@ -1408,6 +2224,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "从相册读取视频"
+          }
+        }
+      }
+    },
+    "从相册读取视频 %lld/%lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading video from Photos %lld/%lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从相册读取视频 %lld/%lld"
           }
         }
       }
@@ -1905,6 +2738,91 @@
         }
       }
     },
+    "其中 %lld 张 RAW 用内嵌 JPEG 出图": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of the RAW photos were developed from the embedded JPEG"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其中 %lld 张 RAW 用内嵌 JPEG 出图"
+          }
+        }
+      }
+    },
+    "其它机身 · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other camera body · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其它机身 · %@"
+          }
+        }
+      }
+    },
+    "内嵌预览只读到 %lld / %@ 字节，数据不完整。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only read %lld / %@ bytes of the embedded preview; the data is incomplete."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内嵌预览只读到 %lld / %@ 字节，数据不完整。"
+          }
+        }
+      }
+    },
+    "再转 90 度，当前 %@ 度": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotate another 90 degrees, currently %@ degrees"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再转 90 度，当前 %@ 度"
+          }
+        }
+      }
+    },
+    "写入失败：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write failed: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写入失败：%@"
+          }
+        }
+      }
+    },
     "写入封面": {
       "extractionState": "manual",
       "localizations": {
@@ -1986,6 +2904,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "写入静态帧（含水印）"
+          }
+        }
+      }
+    },
+    "准备：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "准备：%@"
           }
         }
       }
@@ -2347,6 +3282,40 @@
         }
       }
     },
+    "厂商/机型字段：解不出可读内容（数组长度语义为%@，已跳过）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vendor/model fields: no readable content (array length semantics %@, skipped)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "厂商/机型字段：解不出可读内容（数组长度语义为%@，已跳过）"
+          }
+        }
+      }
+    },
+    "厂商「%@」机型「%@」固件「%@」序列号「%@」": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vendor \"%@\" model \"%@\" firmware \"%@\" serial \"%@\""
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "厂商「%@」机型「%@」固件「%@」序列号「%@」"
+          }
+        }
+      }
+    },
     "原图": {
       "extractionState": "manual",
       "localizations": {
@@ -2394,6 +3363,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "原图直存"
+          }
+        }
+      }
+    },
+    "原始数据 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raw data %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始数据 %@"
           }
         }
       }
@@ -2449,6 +3435,74 @@
         }
       }
     },
+    "发送 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送 %@"
+          }
+        }
+      }
+    },
+    "取不到像素缓冲（%@）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot get pixel buffer (%@)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取不到像素缓冲（%@）"
+          }
+        }
+      }
+    },
+    "取不到这张 RAW 的内嵌预览：%@\\n\\niOS 18 只能解未压缩 RAF；如果机身用的是无损/有损压缩 RAW，本 app 会改读文件里那张全尺寸 JPEG。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot get the embedded preview for this RAW: %@\\n\\niOS 18 can only decode uncompressed RAF; if the camera uses lossless or lossy compressed RAW, this app reads the full-size JPEG in the file instead."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取不到这张 RAW 的内嵌预览：%@\\n\\niOS 18 只能解未压缩 RAF；如果机身用的是无损/有损压缩 RAW，本 app 会改读文件里那张全尺寸 JPEG。"
+          }
+        }
+      }
+    },
+    "取回 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fetching %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取回 %@"
+          }
+        }
+      }
+    },
     "取回视频": {
       "extractionState": "manual",
       "localizations": {
@@ -2466,6 +3520,23 @@
         }
       }
     },
+    "取帧失败：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to grab frame: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取帧失败：%@"
+          }
+        }
+      }
+    },
     "取景中": {
       "extractionState": "manual",
       "localizations": {
@@ -2479,6 +3550,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "取景中"
+          }
+        }
+      }
+    },
+    "取景中 · 尺寸 %@ · 点开铺满全屏": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live view · Size %@ · Tap to fill the screen"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取景中 · 尺寸 %@ · 点开铺满全屏"
           }
         }
       }
@@ -2585,6 +3673,74 @@
         }
       }
     },
+    "取视频开头 %@ 秒": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take the first %@ seconds of the video"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取视频开头 %@ 秒"
+          }
+        }
+      }
+    },
+    "取视频最后 %@ 秒": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take the last %@ seconds of the video"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取视频最后 %@ 秒"
+          }
+        }
+      }
+    },
+    "取视频正中 %@ 秒": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take %@ seconds from the middle of the video"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取视频正中 %@ 秒"
+          }
+        }
+      }
+    },
+    "另有 %lld 个视频未处理": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld more videos not processed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另有 %lld 个视频未处理"
+          }
+        }
+      }
+    },
     "只分析不动手，等同于原图直存": {
       "extractionState": "manual",
       "localizations": {
@@ -2598,6 +3754,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "只分析不动手，等同于原图直存"
+          }
+        }
+      }
+    },
+    "只删 App 沙盒内的缓存：RAF 归档、留底原图、直出记录、分享缓存和日志，释放约 %@。\\n\\n系统相册完全不受影响。想长期保留 RAW 的话，建议先在图库 → RAW 后期里长按导出到「文件」。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletes only the cache inside the app sandbox: RAF archive, kept originals, development records, share cache and logs, freeing about %@.\\n\\nThe system Photos library is not affected at all. To keep RAW long term, first long-press in Library → RAW post-processing to export to Files."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只删 App 沙盒内的缓存：RAF 归档、留底原图、直出记录、分享缓存和日志，释放约 %@。\\n\\n系统相册完全不受影响。想长期保留 RAW 的话，建议先在图库 → RAW 后期里长按导出到「文件」。"
           }
         }
       }
@@ -2857,6 +4030,74 @@
         }
       }
     },
+    "回传 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending back %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回传 %@"
+          }
+        }
+      }
+    },
+    "回传 %@ %lld%": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending back %@ %lld%"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回传 %@ %lld%"
+          }
+        }
+      }
+    },
+    "回传 RAF 原件 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending back RAF original %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回传 RAF 原件 %@"
+          }
+        }
+      }
+    },
+    "回传 RAF 原件 %lld%": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending back RAF original %lld%"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回传 RAF 原件 %lld%"
+          }
+        }
+      }
+    },
     "回传到的数据不是 JPEG。": {
       "extractionState": "manual",
       "localizations": {
@@ -2904,6 +4145,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "回传照片"
+          }
+        }
+      }
+    },
+    "回执 id 不匹配（期望 %@，收到 %@）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Receipt id mismatch (expected %@, got %@)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回执 id 不匹配（期望 %@，收到 %@）"
           }
         }
       }
@@ -3248,6 +4506,23 @@
         }
       }
     },
+    "存储卡里可见对象：%lld 个": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visible objects on memory card: %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储卡里可见对象：%lld 个"
+          }
+        }
+      }
+    },
     "存到相册": {
       "extractionState": "manual",
       "localizations": {
@@ -3278,6 +4553,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "存原图"
+          }
+        }
+      }
+    },
+    "存回原图失败：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed to save original back: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存回原图失败：%@"
           }
         }
       }
@@ -3350,6 +4642,23 @@
         }
       }
     },
+    "完成 %@ 张，失败 %lld 张": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completed %@ photos, %lld failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成 %@ 张，失败 %lld 张"
+          }
+        }
+      }
+    },
     "定位超时": {
       "extractionState": "manual",
       "localizations": {
@@ -3397,6 +4706,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "实时画面只在 TETHER 模式下提供"
+          }
+        }
+      }
+    },
+    "富士厂商扩展（VendorExtensionID=0x0E 或描述含 fujifilm）：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fujifilm vendor extension (VendorExtensionID=0x0E or description contains fujifilm): %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "富士厂商扩展（VendorExtensionID=0x0E 或描述含 fujifilm）：%@"
           }
         }
       }
@@ -3469,6 +4795,40 @@
         }
       }
     },
+    "导入 %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importing %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入 %lld"
+          }
+        }
+      }
+    },
+    "导入 %lld 个到相册": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import %lld to Photos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入 %lld 个到相册"
+          }
+        }
+      }
+    },
     "导入 RAW": {
       "extractionState": "manual",
       "localizations": {
@@ -3486,6 +4846,23 @@
         }
       }
     },
+    "导入中 %@/%lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importing %@/%lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入中 %@/%lld"
+          }
+        }
+      }
+    },
     "导入中…": {
       "extractionState": "manual",
       "localizations": {
@@ -3499,6 +4876,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "导入中…"
+          }
+        }
+      }
+    },
+    "导入素材 %lld/%lld · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importing items %lld/%lld · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入素材 %lld/%lld · %@"
           }
         }
       }
@@ -3567,6 +4961,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "导出原件"
+          }
+        }
+      }
+    },
+    "导出失败：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export failed: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出失败：%@"
           }
         }
       }
@@ -3758,6 +5169,23 @@
         }
       }
     },
+    "尺寸 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尺寸 %@"
+          }
+        }
+      }
+    },
     "局域网相机": {
       "extractionState": "manual",
       "localizations": {
@@ -3894,6 +5322,40 @@
         }
       }
     },
+    "已切到「等机身快门」：现在按机身快门，%@。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switched to \"Wait for camera shutter\": press the camera shutter now, %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已切到「等机身快门」：现在按机身快门，%@。"
+          }
+        }
+      }
+    },
+    "已切换到 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switched to %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已切换到 %@"
+          }
+        }
+      }
+    },
     "已发出快门指令 · 等相机写入": {
       "extractionState": "manual",
       "localizations": {
@@ -3996,6 +5458,159 @@
         }
       }
     },
+    "已存入相册 · %@ · 长按可播放": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to Photos · %@ · Long-press to play"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已存入相册 · %@ · 长按可播放"
+          }
+        }
+      }
+    },
+    "已存入相册 · %@ · 长按可播放%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to Photos · %@ · Long-press to play%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已存入相册 · %@ · 长按可播放%@"
+          }
+        }
+      }
+    },
+    "已存入相册 · %@ · 长按播放": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to Photos · %@ · Long-press to play"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已存入相册 · %@ · 长按播放"
+          }
+        }
+      }
+    },
+    "已存视频 %@ · %@模式不生成动态": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video saved %@ · %@ mode does not generate motion"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已存视频 %@ · %@模式不生成动态"
+          }
+        }
+      }
+    },
+    "已导入 %@ 个文件": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported %@ files"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已导入 %@ 个文件"
+          }
+        }
+      }
+    },
+    "已导入 %@ 个，%lld 个失败": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported %@, %lld failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已导入 %@ 个，%lld 个失败"
+          }
+        }
+      }
+    },
+    "已导入 %@ 张 RAW": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported %@ RAW photos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已导入 %@ 张 RAW"
+          }
+        }
+      }
+    },
+    "已导入 %@ 张 RAW，%@ 张跳过": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported %@ RAW photos, %@ skipped"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已导入 %@ 张 RAW，%@ 张跳过"
+          }
+        }
+      }
+    },
+    "已导入 %@ 张，%@ 个文件跳过（不是 RAW）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported %@ photos, %@ files skipped (not RAW)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已导入 %@ 张，%@ 个文件跳过（不是 RAW）"
+          }
+        }
+      }
+    },
     "已恢复默认设置": {
       "extractionState": "manual",
       "localizations": {
@@ -4009,6 +5624,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "已恢复默认设置"
+          }
+        }
+      }
+    },
+    "已把 %@ 的原始 JPEG 存回相册": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved the original JPEG of %@ back to Photos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已把 %@ 的原始 JPEG 存回相册"
+          }
+        }
+      }
+    },
+    "已清除 App 内缓存 · 释放 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App cache cleared · Freed %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已清除 App 内缓存 · 释放 %@"
+          }
+        }
+      }
+    },
+    "已生成 %@ 张 Live 图": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created %@ Live Photos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已生成 %@ 张 Live 图"
           }
         }
       }
@@ -4098,6 +5764,23 @@
         }
       }
     },
+    "已选 %lld/%lld 张": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld/%lld selected"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已选 %lld/%lld 张"
+          }
+        }
+      }
+    },
     "市": {
       "extractionState": "manual",
       "localizations": {
@@ -4111,6 +5794,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "市"
+          }
+        }
+      }
+    },
+    "序号 %lld 的 objectID 解析为 0，可能是新固件改了字段位置": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Index %lld: objectID parsed as 0 — newer firmware may have changed the field position"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "序号 %lld 的 objectID 解析为 0，可能是新固件改了字段位置"
+          }
+        }
+      }
+    },
+    "开关=%@ 通道=%@ 忙=%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch=%@ Channel=%@ Busy=%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开关=%@ 通道=%@ 忙=%@"
           }
         }
       }
@@ -4166,6 +5883,23 @@
         }
       }
     },
+    "开始录制 · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start recording · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始录制 · %@"
+          }
+        }
+      }
+    },
     "开始转换": {
       "extractionState": "manual",
       "localizations": {
@@ -4213,6 +5947,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "归档 RAF 原件"
+          }
+        }
+      }
+    },
+    "当前地点：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current location: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前地点：%@"
+          }
+        }
+      }
+    },
+    "当前电量 %@%。RAW 转换模式下相机会持续耗电，批量中途断电可能让相机卡住，建议先充电。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery %@%. The camera keeps drawing power in RAW conversion mode; if power runs out mid-batch the camera can get stuck, so charge it first."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前电量 %@%。RAW 转换模式下相机会持续耗电，批量中途断电可能让相机卡住，建议先充电。"
+          }
+        }
+      }
+    },
+    "当前预设：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current preset: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前预设：%@"
           }
         }
       }
@@ -4489,6 +6274,23 @@
         }
       }
     },
+    "截取封面帧失败：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't capture the cover frame: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "截取封面帧失败：%@"
+          }
+        }
+      }
+    },
     "截取时长": {
       "extractionState": "manual",
       "localizations": {
@@ -4591,6 +6393,40 @@
         }
       }
     },
+    "打开文件失败：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open the file: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开文件失败：%@"
+          }
+        }
+      }
+    },
+    "打开相机会话失败：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open the camera session: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开相机会话失败：%@"
+          }
+        }
+      }
+    },
     "扫描中…": {
       "extractionState": "manual",
       "localizations": {
@@ -4642,6 +6478,23 @@
         }
       }
     },
+    "找到 %lld 台相机 · 点一下填入地址": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Found %lld cameras · Tap one to fill in the address"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找到 %lld 台相机 · 点一下填入地址"
+          }
+        }
+      }
+    },
     "把原始 JPEG 存回相册": {
       "extractionState": "manual",
       "localizations": {
@@ -4676,6 +6529,23 @@
         }
       }
     },
+    "把机身图像质量设为 RAW，拍摄页选「原图」拍几张；或从相册/文件导入 RAW 原件。\\nApp 最多保留最近 %@ 张，超出会自动淘汰最旧的。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set the camera's image quality to RAW and shoot a few frames with Original selected on the capture screen; or import RAW originals from Photos/Files.\\nThe app keeps at most the latest %@ and discards the oldest automatically."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把机身图像质量设为 RAW，拍摄页选「原图」拍几张；或从相册/文件导入 RAW 原件。\\nApp 最多保留最近 %@ 张，超出会自动淘汰最旧的。"
+          }
+        }
+      }
+    },
     "把相机 USB 模式设为 USB CARD READER 后重新连接。": {
       "extractionState": "manual",
       "localizations": {
@@ -4689,6 +6559,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "把相机 USB 模式设为 USB CARD READER 后重新连接。"
+          }
+        }
+      }
+    },
+    "报文解析失败：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't parse the packet: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "报文解析失败：%@"
+          }
+        }
+      }
+    },
+    "拍 RAW 时，除了出成片，再多回传一份 .RAF 原件到图库 → RAW 后期。每张多 1–3 秒、约 50MB，只保留最近 %@ 张。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When shooting RAW, transfer an extra .RAF original to Library → RAW Post on top of the developed image. Each shot takes 1–3 seconds longer and about 50MB; only the latest %@ are kept."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拍 RAW 时，除了出成片，再多回传一份 .RAF 原件到图库 → RAW 后期。每张多 1–3 秒、约 50MB，只保留最近 %@ 张。"
           }
         }
       }
@@ -4829,6 +6733,23 @@
         }
       }
     },
+    "拍摄时：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While shooting: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拍摄时：%@"
+          }
+        }
+      }
+    },
     "拍摄页已经改成选预设。这里保留单独切换，改完预设会显示「自定义」。": {
       "extractionState": "manual",
       "localizations": {
@@ -4863,6 +6784,23 @@
         }
       }
     },
+    "拼接 Live 图已存入相册 · %@ · 长按可播放": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stitched Live Photo saved to Photos · %@ · Touch and hold to play"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼接 Live 图已存入相册 · %@ · 长按可播放"
+          }
+        }
+      }
+    },
     "拼接分屏时间线": {
       "extractionState": "manual",
       "localizations": {
@@ -4893,6 +6831,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "拼接时长 %.1f 秒必须在 2–3 秒内。"
+          }
+        }
+      }
+    },
+    "拼接最多 4 段视频，当前 %lld 段。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stitching supports up to 4 videos; currently %lld."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼接最多 4 段视频，当前 %lld 段。"
+          }
+        }
+      }
+    },
+    "拼接最多 4 段视频，当前选了 %lld 段。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stitching supports up to 4 videos; %lld selected."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼接最多 4 段视频，当前选了 %lld 段。"
+          }
+        }
+      }
+    },
+    "拼接最多 4 段视频，这次选中了 %lld 段。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stitching supports up to 4 videos; %lld selected this time."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拼接最多 4 段视频，这次选中了 %lld 段。"
           }
         }
       }
@@ -5084,6 +7073,57 @@
         }
       }
     },
+    "提示：AUINT16 的长度字段按「%@」解释才对齐 —— 该机身不符合 ISO 15740 的字面规定": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note: the AUINT16 length field only lines up when interpreted as \"%@\" — this camera body doesn't follow the literal wording of ISO 15740."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示：AUINT16 的长度字段按「%@」解释才对齐 —— 该机身不符合 ISO 15740 的字面规定"
+          }
+        }
+      }
+    },
+    "握手失败于「%@」：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handshake failed at \"%@\": %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "握手失败于「%@」：%@"
+          }
+        }
+      }
+    },
+    "握手：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handshake: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "握手：%@"
+          }
+        }
+      }
+    },
     "摆正画面": {
       "extractionState": "manual",
       "localizations": {
@@ -5114,6 +7154,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "操作已取消。"
+          }
+        }
+      }
+    },
+    "支持属性 %lld 个": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld properties supported"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持属性 %lld 个"
+          }
+        }
+      }
+    },
+    "收到 RAW %@ · 已用内嵌 JPEG 出片": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RAW %@ received · Developed from the embedded JPEG"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收到 RAW %@ · 已用内嵌 JPEG 出片"
+          }
+        }
+      }
+    },
+    "收到异常报文长度 %@ 字节，协议可能不匹配。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Received an abnormal packet length of %@ bytes; the protocol may not match."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收到异常报文长度 %@ 字节，协议可能不匹配。"
+          }
+        }
+      }
+    },
+    "收到视频 %@ · 已原样存进相册": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video %@ received · Saved to Photos as-is"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收到视频 %@ · 已原样存进相册"
+          }
+        }
+      }
+    },
+    "收到视频 %@ · 已按预设出图": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video %@ received · Developed with the preset"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收到视频 %@ · 已按预设出图"
           }
         }
       }
@@ -5509,6 +7634,23 @@
         }
       }
     },
+    "暂时取不到地点（%@），下一张会再试": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't get the location right now (%@); will retry on the next shot."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂时取不到地点（%@），下一张会再试"
+          }
+        }
+      }
+    },
     "曝光 %+.1fEV": {
       "extractionState": "manual",
       "localizations": {
@@ -5539,6 +7681,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "最像真 Live 图，轻微呼吸感"
+          }
+        }
+      }
+    },
+    "有 %lld 个导入失败": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld imports failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有 %lld 个导入失败"
+          }
+        }
+      }
+    },
+    "有 %lld 段没成功": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld clips failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有 %lld 段没成功"
+          }
+        }
+      }
+    },
+    "有 %lldB 数据但不是 OK 响应，原始 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got %lldB of data but not an OK response; raw %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有 %lldB 数据但不是 OK 响应，原始 %@"
           }
         }
       }
@@ -5590,6 +7783,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "未声明 0x100E"
+          }
+        }
+      }
+    },
+    "未拿到成功回执，收到 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No success receipt received; got %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未拿到成功回执，收到 %@"
           }
         }
       }
@@ -5709,6 +7919,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "本地占用"
+          }
+        }
+      }
+    },
+    "本次已存 %@ 张": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ saved this session"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本次已存 %@ 张"
+          }
+        }
+      }
+    },
+    "本次已生成 %@ 张 Live 图，去相册里长按查看。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Live Photos created this session. Touch and hold in Photos to view them."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本次已生成 %@ 张 Live 图，去相册里长按查看。"
           }
         }
       }
@@ -5913,6 +8157,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "标准"
+          }
+        }
+      }
+    },
+    "标准版本 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard version %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标准版本 %@"
           }
         }
       }
@@ -6257,6 +8518,40 @@
         }
       }
     },
+    "水印 → 开 · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watermark → On · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "水印 → 开 · %@"
+          }
+        }
+      }
+    },
+    "没取到画面：%@。请确认机身档位不在回放、且没有被别的软件占用。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No frame received: %@. Make sure the camera dial isn't in playback and no other software is using it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没取到画面：%@。请确认机身档位不在回放、且没有被别的软件占用。"
+          }
+        }
+      }
+    },
     "没扫到相机 · 可直接填机身「信息」里的 IP": {
       "extractionState": "manual",
       "localizations": {
@@ -6304,6 +8599,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "没有定位权限，水印上不会出现地点"
+          }
+        }
+      }
+    },
+    "没有导入成功（%@ 张不是可用的 RAW）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing imported (%@ aren't usable RAW)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有导入成功（%@ 张不是可用的 RAW）"
+          }
+        }
+      }
+    },
+    "没有导入：%@ 个文件不是 RAW": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing imported: %@ files aren't RAW"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有导入：%@ 个文件不是 RAW"
           }
         }
       }
@@ -6580,6 +8909,23 @@
         }
       }
     },
+    "渲染 · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rendering · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "渲染 · %@"
+          }
+        }
+      }
+    },
     "渲染动态片段": {
       "extractionState": "manual",
       "localizations": {
@@ -6610,6 +8956,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "渲染预览…"
+          }
+        }
+      }
+    },
+    "源片 %lld · 点画面播放": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source %lld · Tap the frame to play"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "源片 %lld · 点画面播放"
           }
         }
       }
@@ -6716,6 +9079,23 @@
         }
       }
     },
+    "照片没下完：只收到 %@ / %@ 字节。多半是线材接触不良，换一根数据线试试。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photo didn't finish downloading: only %@ / %@ bytes received. Most likely a loose cable — try a different data cable."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照片没下完：只收到 %@ / %@ 字节。多半是线材接触不良，换一根数据线试试。"
+          }
+        }
+      }
+    },
     "片段时长": {
       "extractionState": "manual",
       "localizations": {
@@ -6801,6 +9181,40 @@
         }
       }
     },
+    "生成 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generating %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成 %@"
+          }
+        }
+      }
+    },
+    "生成 %@ 张，失败 %lld 段": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generated %@ photos, %lld clips failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成 %@ 张，失败 %lld 段"
+          }
+        }
+      }
+    },
     "生成 Live 图": {
       "extractionState": "manual",
       "localizations": {
@@ -6814,6 +9228,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "生成 Live 图"
+          }
+        }
+      }
+    },
+    "生成 Live 图 %lld/%lld · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generating Live Photo %lld/%lld · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成 Live 图 %lld/%lld · %@"
           }
         }
       }
@@ -7018,6 +9449,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "画面缓慢退开，适合风景"
+          }
+        }
+      }
+    },
+    "留存 RAW %@ %lld%": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keeping RAW %@ %lld%"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "留存 RAW %@ %lld%"
           }
         }
       }
@@ -7481,6 +9929,23 @@
         }
       }
     },
+    "相机回了 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera replied %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机回了 %@"
+          }
+        }
+      }
+    },
     "相机地址": {
       "extractionState": "manual",
       "localizations": {
@@ -7596,6 +10061,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "相机拒绝注册。请查看机身屏幕，如果有提示请按 OK 允许连接；也可能需要在机身菜单里清除已注册设备后重试。"
+          }
+        }
+      }
+    },
+    "相机换模拟 %lld/%lld · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changing camera simulation %lld/%lld · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机换模拟 %lld/%lld · %@"
           }
         }
       }
@@ -7838,6 +10320,23 @@
         }
       }
     },
+    "相机返回的数据不是 JPEG（%lld 字节）。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The data returned by the camera is not a JPEG (%lld bytes)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机返回的数据不是 JPEG（%lld 字节）。"
+          }
+        }
+      }
+    },
     "相机还在写入 · 无线回传会更久": {
       "extractionState": "manual",
       "localizations": {
@@ -7906,6 +10405,40 @@
         }
       }
     },
+    "相机里多了一张 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New photo on the camera: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机里多了一张 %@"
+          }
+        }
+      }
+    },
+    "相机里多了一段 %@，点它可以转 Live 图": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New clip on the camera: %@. Tap it to turn it into a Live Photo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机里多了一段 %@，点它可以转 Live 图"
+          }
+        }
+      }
+    },
     "相机长时间没有响应，已中止本次操作。拔插一次数据线再试。": {
       "extractionState": "manual",
       "localizations": {
@@ -7957,6 +10490,193 @@
         }
       }
     },
+    "端口 %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Port %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端口 %@"
+          }
+        }
+      }
+    },
+    "第 %@ 张 · %@%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shot %@ · %@%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %@ 张 · %@%@"
+          }
+        }
+      }
+    },
+    "第 %@ 张 · RAF 原件 · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shot %@ · RAF Original · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %@ 张 · RAF 原件 · %@"
+          }
+        }
+      }
+    },
+    "第 %@ 张 · 判定不需要动，原图直出%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shot %@ · Nothing to change, original as shot%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %@ 张 · 判定不需要动，原图直出%@"
+          }
+        }
+      }
+    },
+    "第 %lld 段": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clip %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 段"
+          }
+        }
+      }
+    },
+    "第 %lld 段能截的画面太短，换个起点或换一段。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clip %lld is too short to trim — choose a different start or another clip."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 段能截的画面太短，换个起点或换一段。"
+          }
+        }
+      }
+    },
+    "第 %lld 段视频打不开，文件可能损坏或格式不支持。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't open clip %lld; the file may be damaged or in an unsupported format."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 段视频打不开，文件可能损坏或格式不支持。"
+          }
+        }
+      }
+    },
+    "第 %lld 段视频时长为 0，文件可能损坏。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clip %lld has a duration of 0; the file may be damaged."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 段视频时长为 0，文件可能损坏。"
+          }
+        }
+      }
+    },
+    "第 %lld 段视频没能读取。如果它存在 iCloud 上，先在「照片」里打开一次再试。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read clip %lld. If it's in iCloud, open it once in Photos to download it to this device, then try again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 段视频没能读取。如果它存在 iCloud 上，先在「照片」里打开一次再试。"
+          }
+        }
+      }
+    },
+    "第 %lld 段视频里没有画面轨。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clip %lld has no video track."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 段视频里没有画面轨。"
+          }
+        }
+      }
+    },
+    "第 %lld 段：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clip %lld: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 段：%@"
+          }
+        }
+      }
+    },
     "等宽": {
       "extractionState": "manual",
       "localizations": {
@@ -7987,6 +10707,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "等待快门释放"
+          }
+        }
+      }
+    },
+    "等待相机响应超时（%llds）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timed out waiting for the camera (%llds)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待相机响应超时（%llds）"
           }
         }
       }
@@ -8178,6 +10915,23 @@
         }
       }
     },
+    "结束前%@s": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ends in %@s"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结束前%@s"
+          }
+        }
+      }
+    },
     "统一使用": {
       "extractionState": "manual",
       "localizations": {
@@ -8263,6 +11017,23 @@
         }
       }
     },
+    "联机 · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tethering · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "联机 · %@"
+          }
+        }
+      }
+    },
     "联机回传": {
       "extractionState": "manual",
       "localizations": {
@@ -8276,6 +11047,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "联机回传"
+          }
+        }
+      }
+    },
+    "联机回传 %lld%": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tethered transfer %lld%"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "联机回传 %lld%"
           }
         }
       }
@@ -8412,6 +11200,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "胶片齿孔 + 日期 + 胶片模拟，直出就有氛围"
+          }
+        }
+      }
+    },
+    "能力表 %lld 字节": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capability table %lld bytes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "能力表 %lld 字节"
           }
         }
       }
@@ -8569,6 +11374,23 @@
         }
       }
     },
+    "视频 %lld/%lld · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video %lld/%lld · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "视频 %lld/%lld · %@"
+          }
+        }
+      }
+    },
     "视频 → Live 图": {
       "extractionState": "manual",
       "localizations": {
@@ -8637,6 +11459,23 @@
         }
       }
     },
+    "视频已打开：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video opened: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "视频已打开：%@"
+          }
+        }
+      }
+    },
     "视频没能自动出图，可以点它单独用剪辑器处理。": {
       "extractionState": "manual",
       "localizations": {
@@ -8684,6 +11523,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "视频转 Live"
+          }
+        }
+      }
+    },
+    "视频转 Live %lld/%lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video to Live %lld/%lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "视频转 Live %lld/%lld"
           }
         }
       }
@@ -8739,6 +11595,40 @@
         }
       }
     },
+    "解析 %@ 的内嵌预览": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parsing the embedded preview of %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解析 %@ 的内嵌预览"
+          }
+        }
+      }
+    },
+    "解析 %lld 段视频": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parsing %lld clips"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解析 %lld 段视频"
+          }
+        }
+      }
+    },
     "解析视频": {
       "extractionState": "manual",
       "localizations": {
@@ -8752,6 +11642,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "解析视频"
+          }
+        }
+      }
+    },
+    "解析视频 %lld/%lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parsing videos %lld/%lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解析视频 %lld/%lld"
           }
         }
       }
@@ -8790,6 +11697,23 @@
         }
       }
     },
+    "设备「%@」 · hasOpenSession=%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device \"%@\" · hasOpenSession=%@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备「%@」 · hasOpenSession=%@"
+          }
+        }
+      }
+    },
     "设备名": {
       "extractionState": "manual",
       "localizations": {
@@ -8820,6 +11744,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "设置"
+          }
+        }
+      }
+    },
+    "设置项 %lld 字节": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings %lld bytes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置项 %lld 字节"
           }
         }
       }
@@ -8909,6 +11850,23 @@
         }
       }
     },
+    "请按机身快门 · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press the camera shutter · %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请按机身快门 · %@"
+          }
+        }
+      }
+    },
     "读不出这段视频的时长，文件可能损坏。": {
       "extractionState": "manual",
       "localizations": {
@@ -8943,6 +11901,57 @@
         }
       }
     },
+    "读取 %@ 内嵌预览 %lld%": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading embedded preview of %@ %lld%"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取 %@ 内嵌预览 %lld%"
+          }
+        }
+      }
+    },
+    "读取 %@ 的内嵌预览": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the embedded preview of %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取 %@ 的内嵌预览"
+          }
+        }
+      }
+    },
+    "读取 RAF 失败：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the RAF: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取 RAF 失败：%@"
+          }
+        }
+      }
+    },
     "读取 RAW 文件失败。": {
       "extractionState": "manual",
       "localizations": {
@@ -8973,6 +11982,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "读取文件"
+          }
+        }
+      }
+    },
+    "读取文件失败：%@\\n\\n如果文件在 iCloud Drive 上还没下载到本机，先在「文件」App 里点一下它，等下载完再试。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the file: %@\\n\\nIf the file is in iCloud Drive and hasn't downloaded to this device, tap it once in the Files app, wait for the download, then try again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取文件失败：%@\\n\\n如果文件在 iCloud Drive 上还没下载到本机，先在「文件」App 里点一下它，等下载完再试。"
           }
         }
       }
@@ -9317,6 +12343,23 @@
         }
       }
     },
+    "这 %lld 个 RAW 没能取出内嵌预览。\\n\\n系统相册只认「未压缩 RAW」，所以本 app 读的是 RAW 里那张全分辨率 JPEG（画质等同机身直出）。取不到通常是文件不完整，或者机型用了少见的封装。可以试试：重新从卡里拷一份、在机身把「RAW 录制类型」改成「无压缩」，或直接拍 FINE 质量的 JPEG。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't extract the embedded preview from %lld RAW files.\\n\\nPhotos only accepts uncompressed RAW, so this app reads the full-resolution JPEG inside the RAW (image quality matches straight-out-of-camera). Failures usually mean the file is incomplete or the camera model uses an uncommon container. Try: copy the file off the card again, set RAW Recording Type to Uncompressed on the camera body, or shoot FINE-quality JPEG instead."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这 %lld 个 RAW 没能取出内嵌预览。\\n\\n系统相册只认「未压缩 RAW」，所以本 app 读的是 RAW 里那张全分辨率 JPEG（画质等同机身直出）。取不到通常是文件不完整，或者机型用了少见的封装。可以试试：重新从卡里拷一份、在机身把「RAW 录制类型」改成「无压缩」，或直接拍 FINE 质量的 JPEG。"
+          }
+        }
+      }
+    },
     "这个文件里没有视频轨。": {
       "extractionState": "manual",
       "localizations": {
@@ -9347,6 +12390,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "这台固件不接受远程录制指令，请在机身上按录制键"
+          }
+        }
+      }
+    },
+    "这台机身不支持分段下载，%@ MB 的片段整段读进内存会崩。请把片段录短一点。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This camera body doesn't support partial downloads; a %@ MB clip read into memory in one piece will crash. Record shorter clips."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这台机身不支持分段下载，%@ MB 的片段整段读进内存会崩。请把片段录短一点。"
+          }
+        }
+      }
+    },
+    "这台机身的转换配置格式暂不支持（%lld 字节）。目前只适配 629 字节的机型（X-M5 等）。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This camera body's conversion config format isn't supported yet (%lld bytes). Only 629-byte camera models are supported for now (X-M5 and similar)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这台机身的转换配置格式暂不支持（%lld 字节）。目前只适配 629 字节的机型（X-M5 等）。"
+          }
+        }
+      }
+    },
+    "这张 RAW 是 %@ 拍的，不是 %@ 拍的。\\n相机只能转换自己拍的 RAW。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This RAW was shot with %@, not %@.\\nThe camera can only convert RAWs it shot itself."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这张 RAW 是 %@ 拍的，不是 %@ 拍的。\\n相机只能转换自己拍的 RAW。"
           }
         }
       }
@@ -9398,6 +12492,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "这张的原图留底已被清理（只保留最近 50 张）"
+          }
+        }
+      }
+    },
+    "这段视频处理不了：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't process this video: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这段视频处理不了：%@"
           }
         }
       }
@@ -9538,6 +12649,40 @@
         }
       }
     },
+    "连接中断：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection lost: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接中断：%@"
+          }
+        }
+      }
+    },
+    "连接失败：%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection failed: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接失败：%@"
+          }
+        }
+      }
+    },
     "连接方式": {
       "extractionState": "manual",
       "localizations": {
@@ -9674,6 +12819,23 @@
         }
       }
     },
+    "选的 %lld 个文件不是视频，拼接只支持视频文件。": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of the selected files aren't videos; stitching only supports video files."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选的 %lld 个文件不是视频，拼接只支持视频文件。"
+          }
+        }
+      }
+    },
     "释放快门": {
       "extractionState": "manual",
       "localizations": {
@@ -9776,6 +12938,23 @@
         }
       }
     },
+    "长度前缀 %@ 小于最小值 8": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Length prefix %@ is less than the minimum of 8"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "长度前缀 %@ 小于最小值 8"
+          }
+        }
+      }
+    },
     "长按画面看处理前": {
       "extractionState": "manual",
       "localizations": {
@@ -9840,6 +13019,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "阴影抬升"
+          }
+        }
+      }
+    },
+    "随姿态变化的属性（%lld 条）：\\n": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Properties that vary with orientation (%lld):\\n"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "随姿态变化的属性（%lld 条）：\\n"
           }
         }
       }
@@ -10082,6 +13278,23 @@
         }
       }
     },
+    "（%@ 张 RAW 与 JPEG 同名，已折叠）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(%@ RAW files share a name with JPEG and are collapsed)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "（%@ 张 RAW 与 JPEG 同名，已折叠）"
+          }
+        }
+      }
+    },
     "（判定为富士）": {
       "extractionState": "manual",
       "localizations": {
@@ -10112,6 +13325,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "（至少 2 段才能拼接）"
+          }
+        }
+      }
+    },
+    "（视频=%@ 已处理过=%@）": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(video=%@ already processed=%@)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "（视频=%@ 已处理过=%@）"
           }
         }
       }

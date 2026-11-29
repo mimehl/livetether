@@ -55,8 +55,8 @@ struct RAWAlbumPicker: View {
                     Button("取消") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(importing ? "导入中 \(progress.done)/\(progress.total)"
-                           : (selected.isEmpty ? "导入" : "导入 \(selected.count)")) {
+                    Button(importing ? String(localized: "导入中 \(progress.done)/\(progress.total)")
+                           : (selected.isEmpty ? "导入" : String(localized: "导入 \(selected.count)"))) {
                         startImport()
                     }
                     .disabled(selected.isEmpty || importing)

@@ -100,9 +100,9 @@ enum CameraLinkState: Equatable {
         switch self {
         case .idle:               return String(localized: "未连接")
         case .connecting:         return String(localized: "连接中…")
-        case .handshaking(let s): return "准备：\(s)"
+        case .handshaking(let s): return String(localized: "准备：\(s)")
         case .ready:              return String(localized: "已连接")
-        case .failed(let s):      return "连接失败：\(s)"
+        case .failed(let s):      return String(localized: "连接失败：\(s)")
         }
     }
 

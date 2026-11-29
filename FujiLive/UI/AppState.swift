@@ -305,7 +305,7 @@ final class AppState: ObservableObject {
             disconnect()
             // 手动切到 Wi-Fi 就不再自动接管了，切回来也不接管 —— 用户明确表达过意图
             UserDefaults.standard.set(false, forKey: wasConnectedKey)
-            toastText = "已切换到 \(transport.title)"
+            toastText = String(localized: "已切换到 \(transport.title)")
         }
     }
 
@@ -397,7 +397,7 @@ final class AppState: ObservableObject {
             watermark.persist()
             if oldValue.enabled != watermark.enabled {
                 DebugLog.shared.add(watermark.enabled
-                    ? "水印 → 开 · \(watermark.style.title)"
+                    ? String(localized: "水印 → 开 · \(watermark.style.title)")
                     : "水印 → 关")
             } else if oldValue.style != watermark.style {
                 DebugLog.shared.add("水印版式 → \(watermark.style.title)")
@@ -433,10 +433,10 @@ final class AppState: ObservableObject {
         }
         do {
             try await PhotoLibrarySaver.saveStill(fileURL: url, creationDate: record.at)
-            toastText = "已把 \(record.name) 的原始 JPEG 存回相册"
+            toastText = String(localized: "已把 \(record.name) 的原始 JPEG 存回相册")
             DebugLog.shared.add("直出记录：存回原图 \(record.name)")
         } catch {
-            toastText = "存回原图失败：\(error.localizedDescription)"
+            toastText = String(localized: "存回原图失败：\(error.localizedDescription)")
         }
     }
 
@@ -667,7 +667,7 @@ final class AppState: ObservableObject {
             if found.isEmpty {
                 self.toastText = "没扫到相机 · 可直接填机身「信息」里的 IP"
             } else {
-                self.toastText = "找到 \(found.count) 台相机 · 点一下填入地址"
+                self.toastText = String(localized: "找到 \(found.count) 台相机 · 点一下填入地址")
                 // 只有一台、而且还没连上时，顺手把地址填好，少一次手输
                 if found.count == 1, !self.isConnected {
                     self.host = found[0].host
@@ -820,7 +820,7 @@ final class AppState: ObservableObject {
                     DebugLog.shared.add("自动重连 \(index + 1)/\(plan.count) 跳过：还有任务在跑")
                     continue
                 }
-                self.reconnectNote = "\(reason) · 正在自动重连（\(index + 1)/\(plan.count)）"
+                self.reconnectNote = String(localized: "\(reason) · 正在自动重连（\(index + 1)/\(plan.count)）")
                 DebugLog.shared.add("自动重连 \(index + 1)/\(plan.count) · 等 \(step.delay / 1_000_000_000) 秒后搜索 \(step.wait) 秒")
                 try? await Task.sleep(nanoseconds: step.delay)
                 if Task.isCancelled { break }
@@ -1042,9 +1042,9 @@ final class AppState: ObservableObject {
                 return String(format: "0x%04X  %d → %d", code, old, new)
             }.sorted()
             if diffs.isEmpty {
-                rotationCheckResult = "两次快照（\(b.count) 条）没有差异 —— 这台固件不上报机身姿态，竖拍只能手动旋转。"
+                rotationCheckResult = String(localized: "两次快照（\(b.count) 条）没有差异 —— 这台固件不上报机身姿态，竖拍只能手动旋转。")
             } else {
-                rotationCheckResult = "随姿态变化的属性（\(diffs.count) 条）：\n" + diffs.prefix(20).joined(separator: "\n")
+                rotationCheckResult = String(localized: "随姿态变化的属性（\(diffs.count) 条）：\n") + diffs.prefix(20).joined(separator: "\n")
             }
             DebugLog.shared.add("姿态诊断：差异 \(diffs.count) 条 · " + diffs.joined(separator: " | "))
         }
@@ -1057,7 +1057,7 @@ final class AppState: ObservableObject {
         // （SDK 手册 1.8：录制相关的控制只在 Camera Priority 模式下有效，
         //  而且「◎ 录制键」这个功能 SDK 完全不覆盖），所以干脆不做。
         guard shotOutput == .live else {
-            toastText = "\(shotOutput.title)模式不录视频 · 需要动态请切到「Live 图」"
+            toastText = String(localized: "\(shotOutput.title)模式不录视频 · 需要动态请切到「Live 图」")
             DebugLog.shared.add("联机录制：当前是\(shotOutput.title)模式，拒绝进入录制")
             return
         }
@@ -1085,7 +1085,7 @@ final class AppState: ObservableObject {
             self.isRecording = starting
             if starting {
                 self.recordingStartedAt = Date()
-                self.toastText = "开始录制 · \(result.mechanism)"
+                self.toastText = String(localized: "开始录制 · \(result.mechanism)")
             } else {
                 self.recordingStartedAt = nil
                 self.toastText = "已停止录制 · 相机写文件要几秒，完成后自动出 Live 图"
@@ -1137,7 +1137,7 @@ final class AppState: ObservableObject {
 
         do {
             let fetch = try await usb.fetchTetherObject(handle: handle) { ratio in
-                self.busyText = "联机回传 \(Int(ratio * 100))%"
+                self.busyText = String(localized: "联机回传 \(Int(ratio * 100))%")
             }
 
             switch fetch.payload {
@@ -1148,8 +1148,8 @@ final class AppState: ObservableObject {
                 isRecording = false
                 recordingStartedAt = nil
                 toastText = shotOutput.isStaticPhoto
-                    ? "收到视频 \(fetch.filename) · 已原样存进相册"
-                    : "收到视频 \(fetch.filename) · 已按预设出图"
+                    ? String(localized: "收到视频 \(fetch.filename) · 已原样存进相册")
+                    : String(localized: "收到视频 \(fetch.filename) · 已按预设出图")
 
             case .memory(let data):
                 if fetch.isMovie {
@@ -1159,8 +1159,8 @@ final class AppState: ObservableObject {
                     isRecording = false
                     recordingStartedAt = nil
                     toastText = shotOutput.isStaticPhoto
-                    ? "收到视频 \(fetch.filename) · 已原样存进相册"
-                    : "收到视频 \(fetch.filename) · 已按预设出图"
+                    ? String(localized: "收到视频 \(fetch.filename) · 已原样存进相册")
+                    : String(localized: "收到视频 \(fetch.filename) · 已按预设出图")
                 } else if let rawName = fetch.rawSourceName {
                     // payload 是抽出来的全尺寸 JPEG，rawOriginal 才是相机给的 RAF 原件。
                     if isRecording { endRecordingUnexpectedly() }
@@ -1172,7 +1172,7 @@ final class AppState: ObservableObject {
                                                      previewJPEG: data)
                     } else {
                         try await deliverPhoto(data: data, name: fetch.filename, note: "RAW 内嵌 JPEG")
-                        toastText = "收到 RAW \(rawName) · 已用内嵌 JPEG 出片"
+                        toastText = String(localized: "收到 RAW \(rawName) · 已用内嵌 JPEG 出片")
                     }
                 } else if fetch.isRaw {
                     // 兜底：别的调用路径给了未转换的 RAW 数据
@@ -1186,15 +1186,15 @@ final class AppState: ObservableObject {
                         try await deliverPhoto(data: jpeg,
                                                name: RAWPreview.jpegName(from: fetch.filename),
                                                note: "RAW 内嵌 JPEG")
-                        toastText = "收到 RAW \(fetch.filename) · 已用内嵌 JPEG 出片"
+                        toastText = String(localized: "收到 RAW \(fetch.filename) · 已用内嵌 JPEG 出片")
                     }
                 } else {
                     if isRecording { endRecordingUnexpectedly() }
                     busyText = shotOutput.pendingText
                     try await deliverPhoto(data: data, name: fetch.filename)
                     toastText = shotOutput == .live
-                        ? "\(fetch.filename) 已生成 Live 图"
-                        : "\(fetch.filename) 已存"
+                        ? String(localized: "\(fetch.filename) 已生成 Live 图")
+                        : String(localized: "\(fetch.filename) 已存")
                 }
             }
         } catch FujiError.tetherObjectGone(let gone) {
@@ -1363,7 +1363,7 @@ final class AppState: ObservableObject {
 
                     do {
                         let shot = try await self.usb.tetherCapture { step in
-                            self.busyText = "联机 · \(step)"
+                            self.busyText = String(localized: "联机 · \(step)")
                         }
                         // 快门一完成就把取景放回来：合成 Live 图还要一两秒，
                         // 让人对着黑框等是最难受的
@@ -1397,7 +1397,7 @@ final class AppState: ObservableObject {
                         // 看门狗每 0.25 秒扫一次，拍完自动出图，不再弹大错误。
                         if wasLive { self.startLiveView() }
                         self.awaitingBodyShutter = true
-                        self.toastText = "请按机身快门 · \(self.shotOutput.afterShutterHint)"
+                        self.toastText = String(localized: "请按机身快门 · \(self.shotOutput.afterShutterHint)")
                         DebugLog.shared.add("联机拍摄：软快门未出图 → 切到机身快门等待（\(detail)）")
                         return
                     } catch {
@@ -1515,7 +1515,7 @@ final class AppState: ObservableObject {
             return
         }
 
-        run("取回 \(cell.name)") {
+        run(String(localized: "取回 \(cell.name)")) {
             guard self.isConnected else { throw FujiError.notConnected }
 
             self.markConverting(id, true)
@@ -1542,9 +1542,9 @@ final class AppState: ObservableObject {
             self.markConverting(id, true)
             defer { self.markConverting(id, false) }
 
-            self.busyText = "回传 \(asset.name)"
+            self.busyText = String(localized: "回传 \(asset.name)")
             let url = try await self.usb.downloadFile(for: asset) { ratio in
-                self.busyText = "回传 \(asset.name) \(Int(ratio * 100))%"
+                self.busyText = String(localized: "回传 \(asset.name) \(Int(ratio * 100))%")
             }
 
             self.busyText = "解析视频"
@@ -1579,18 +1579,18 @@ final class AppState: ObservableObject {
                 throw FujiError.videoUnsupported("没有选中视频。拼接需要选 2–4 段视频。")
             }
             guard items.count <= 4 else {
-                throw FujiError.videoUnsupported("拼接最多 4 段视频，当前选了 \(items.count) 段。")
+                throw FujiError.videoUnsupported(String(localized: "拼接最多 4 段视频，当前选了 \(items.count) 段。"))
             }
 
             var sessions: [VideoEditSession] = []
             do {
                 for (index, item) in items.enumerated() {
-                    self.busyText = "从相册读取视频 \(index + 1)/\(items.count)"
+                    self.busyText = String(localized: "从相册读取视频 \(index + 1)/\(items.count)")
                     let movie: LibraryMovie? = try await item.loadTransferable(type: LibraryMovie.self)
                     guard let movie else {
-                        throw FujiError.videoUnsupported("第 \(index + 1) 段视频没能读取。如果它存在 iCloud 上，先在「照片」里打开一次再试。")
+                        throw FujiError.videoUnsupported(String(localized: "第 \(index + 1) 段视频没能读取。如果它存在 iCloud 上，先在「照片」里打开一次再试。"))
                     }
-                    self.busyText = "解析视频 \(index + 1)/\(items.count)"
+                    self.busyText = String(localized: "解析视频 \(index + 1)/\(items.count)")
                     let extractor = try await VideoFrameExtractor.make(url: movie.url)
                     sessions.append(VideoEditSession(id: "stitch-\(UUID().uuidString)",
                                                      name: movie.displayName,
@@ -1623,17 +1623,17 @@ final class AppState: ObservableObject {
 
             guard videos.count == staged.count else {
                 staged.forEach { $0.cleanup() }
-                throw FujiError.videoUnsupported("选的 \(staged.count - videos.count) 个文件不是视频，拼接只支持视频文件。")
+                throw FujiError.videoUnsupported(String(localized: "选的 \(staged.count - videos.count) 个文件不是视频，拼接只支持视频文件。"))
             }
             guard videos.count <= 4 else {
                 staged.forEach { $0.cleanup() }
-                throw FujiError.videoUnsupported("拼接最多 4 段视频，这次选中了 \(videos.count) 段。")
+                throw FujiError.videoUnsupported(String(localized: "拼接最多 4 段视频，这次选中了 \(videos.count) 段。"))
             }
 
             var sessions: [VideoEditSession] = []
             do {
                 for (index, file) in videos.enumerated() {
-                    self.busyText = "解析视频 \(index + 1)/\(videos.count)"
+                    self.busyText = String(localized: "解析视频 \(index + 1)/\(videos.count)")
                     let extractor = try await VideoFrameExtractor.make(url: file.url)
                     sessions.append(VideoEditSession(id: "stitch-\(UUID().uuidString)",
                                                      name: file.name,
@@ -1675,7 +1675,7 @@ final class AppState: ObservableObject {
             self.previousArtifact?.cleanup()
             self.previousArtifact = artifact
             self.lastArtifact = artifact
-            self.toastText = "拼接 Live 图已存入相册 · \(artifact.diskSizeText) · 长按可播放"
+            self.toastText = String(localized: "拼接 Live 图已存入相册 · \(artifact.diskSizeText) · 长按可播放")
             self.closeStitchEditor()
         }
     }
@@ -1692,7 +1692,7 @@ final class AppState: ObservableObject {
     private func autoConvertCameraVideo(id: String) {
         guard let asset = usb.listAssets().first(where: { $0.id == id }) else { return }
 
-        run("取回 \(asset.name)") {
+        run(String(localized: "取回 \(asset.name)")) {
             guard self.transport == .usb else {
                 throw FujiError.videoUnsupported("视频回传目前只支持 USB 通道。Wi-Fi 通道没有视频下载指令。")
             }
@@ -1701,9 +1701,9 @@ final class AppState: ObservableObject {
             self.markConverting(id, true)
             defer { self.markConverting(id, false) }
 
-            self.busyText = "回传 \(asset.name)"
+            self.busyText = String(localized: "回传 \(asset.name)")
             let url = try await self.usb.downloadFile(for: asset) { ratio in
-                self.busyText = "回传 \(asset.name) \(Int(ratio * 100))%"
+                self.busyText = String(localized: "回传 \(asset.name) \(Int(ratio * 100))%")
             }
             // downloadFile 每次都会建一个独立目录，用完必须连目录一起删
             defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
@@ -1719,7 +1719,7 @@ final class AppState: ObservableObject {
         if shotOutput.isStaticPhoto && !forceLive {
             busyText = "存视频"
             try await PhotoLibrarySaver.saveVideo(fileURL: url)
-            toastText = "已存视频 \(name) · \(shotOutput.title)模式不生成动态"
+            toastText = String(localized: "已存视频 \(name) · \(shotOutput.title)模式不生成动态")
             DebugLog.shared.add("\(shotOutput.title)：视频原样入相册 \(name)")
             return
         }
@@ -1751,7 +1751,7 @@ final class AppState: ObservableObject {
         previousArtifact?.cleanup()
         previousArtifact = artifact
         lastArtifact = artifact
-        toastText = "已存入相册 · \(artifact.diskSizeText) · 长按播放"
+        toastText = String(localized: "已存入相册 · \(artifact.diskSizeText) · 长按播放")
     }
 
     // MARK: - 从系统相册导入视频
@@ -1768,7 +1768,7 @@ final class AppState: ObservableObject {
             } catch let error as FujiError {
                 throw error
             } catch {
-                throw FujiError.videoUnsupported("从相册读取失败：\(error.localizedDescription)。如果这段视频存在 iCloud 上，先在「照片」里打开一次让它下载到本机。")
+                throw FujiError.videoUnsupported(String(localized: "从相册读取失败：\(error.localizedDescription)。如果这段视频存在 iCloud 上，先在「照片」里打开一次让它下载到本机。"))
             }
 
             guard let movie = movie else {
@@ -1819,7 +1819,7 @@ final class AppState: ObservableObject {
             self.previousArtifact?.cleanup()
             self.previousArtifact = artifact
             self.lastArtifact = artifact
-            self.toastText = "已存入相册 · \(artifact.diskSizeText) · 长按可播放"
+            self.toastText = String(localized: "已存入相册 · \(artifact.diskSizeText) · 长按可播放")
             self.closeVideoEditor()
         }
     }
@@ -1863,8 +1863,8 @@ final class AppState: ObservableObject {
 
             for (index, file) in photos.enumerated() {
                 self.busyText = photos.count == 1
-                    ? "生成 \(file.name)"
-                    : "生成 Live 图 \(index + 1)/\(photos.count) · \(file.name)"
+                    ? String(localized: "生成 \(file.name)")
+                    : String(localized: "生成 Live 图 \(index + 1)/\(photos.count) · \(file.name)")
 
                 do {
                     let data = try Data(contentsOf: file.url, options: .mappedIfSafe)
@@ -1882,7 +1882,7 @@ final class AppState: ObservableObject {
             var rawFailed = 0
             for (index, file) in raws.enumerated() {
                 self.busyText = raws.count == 1
-                    ? "解析 \(file.name) 的内嵌预览"
+                    ? String(localized: "解析 \(file.name) 的内嵌预览")
                     : "RAW \(index + 1)/\(raws.count) · \(file.name)"
 
                 do {
@@ -1914,8 +1914,8 @@ final class AppState: ObservableObject {
             if self.videoPreset.autoGenerate {
                 for (index, video) in videos.enumerated() {
                     self.busyText = videos.count == 1
-                        ? "生成 \(video.name)"
-                        : "视频 \(index + 1)/\(videos.count) · \(video.name)"
+                        ? String(localized: "生成 \(video.name)")
+                        : String(localized: "视频 \(index + 1)/\(videos.count) · \(video.name)")
 
                     do {
                         try await self.publishVideo(url: video.url, name: video.name)
@@ -1947,20 +1947,20 @@ final class AppState: ObservableObject {
             }
 
             var parts: [String] = []
-            if succeeded > 0 { parts.append("\(succeeded) 张已落地") }
+            if succeeded > 0 { parts.append(String(localized: "\(succeeded) 张已落地")) }
             if rawOriginalCount > 0 {
-                parts.append("\(rawOriginalCount) 张 RAF 原件已保留 · 可在设置里导出")
+                parts.append(String(localized: "\(rawOriginalCount) 张 RAF 原件已保留 · 可在设置里导出"))
             }
-            if videoSucceeded > 0 { parts.append("\(videoSucceeded) 段视频已出图") }
-            if let openedVideo = openedVideo { parts.append("视频已打开：\(openedVideo)") }
-            if videos.count > 1, openedVideo != nil { parts.append("另有 \(videos.count - 1) 个视频未处理") }
+            if videoSucceeded > 0 { parts.append(String(localized: "\(videoSucceeded) 段视频已出图")) }
+            if let openedVideo = openedVideo { parts.append(String(localized: "视频已打开：\(openedVideo)")) }
+            if videos.count > 1, openedVideo != nil { parts.append(String(localized: "另有 \(videos.count - 1) 个视频未处理")) }
             if !raws.isEmpty, rawFailed == 0, !rawAsOriginal {
-                parts.append("其中 \(raws.count) 张 RAW 用内嵌 JPEG 出图")
+                parts.append(String(localized: "其中 \(raws.count) 张 RAW 用内嵌 JPEG 出图"))
             }
-            if rawFailed > 0 { parts.append("\(rawFailed) 张 RAW 取不到预览") }
-            if unsupportedCount > 0 { parts.append("\(unsupportedCount) 个格式不支持") }
-            if failed > 0 { parts.append("\(failed) 张失败") }
-            if videoFailed > 0 { parts.append("\(videoFailed) 段视频失败") }
+            if rawFailed > 0 { parts.append(String(localized: "\(rawFailed) 张 RAW 取不到预览")) }
+            if unsupportedCount > 0 { parts.append(String(localized: "\(unsupportedCount) 个格式不支持")) }
+            if failed > 0 { parts.append(String(localized: "\(failed) 张失败")) }
+            if videoFailed > 0 { parts.append(String(localized: "\(videoFailed) 段视频失败")) }
             self.toastText = parts.joined(separator: " · ")
         }
     }
@@ -1968,7 +1968,7 @@ final class AppState: ObservableObject {
     /// 文件选择器自己弹的错误（比如文件权限被拒），取消不算错误
     func noteFileImporterError(_ error: Error) {
         if (error as? CocoaError)?.code == .userCancelled { return }
-        errorText = "打开文件失败：\(error.localizedDescription)"
+        errorText = String(localized: "打开文件失败：\(error.localizedDescription)")
     }
 
     func refreshGallery() {        run("刷新列表") {
@@ -2067,15 +2067,15 @@ final class AppState: ObservableObject {
 
             // RAW 不解马赛克：只把相机写进去的那张全尺寸 JPEG 取出来
             if asset.isRaw {
-                busyText = "读取 \(asset.name) 的内嵌预览"
+                busyText = String(localized: "读取 \(asset.name) 的内嵌预览")
                 return try await usb.embeddedJPEG(for: asset) { ratio in
-                    self.busyText = "读取 \(asset.name) 内嵌预览 \(Int(ratio * 100))%"
+                    self.busyText = String(localized: "读取 \(asset.name) 内嵌预览 \(Int(ratio * 100))%")
                 }
             }
 
-            busyText = "回传 \(asset.name)"
+            busyText = String(localized: "回传 \(asset.name)")
             return try await usb.fullImage(for: asset) { ratio in
-                self.busyText = "回传 \(asset.name) \(Int(ratio * 100))%"
+                self.busyText = String(localized: "回传 \(asset.name) \(Int(ratio * 100))%")
             }
 
         case .wifi:
@@ -2092,19 +2092,19 @@ final class AppState: ObservableObject {
             // 三个条件哪个没过都要留痕。上次排查时这里完全静默，
             // 日志里只有「轮询到 2 个文件」，看不出为什么没回传。
             DebugLog.shared.add("USB 新文件 \(asset.name) 未自动处理："
-                                + "开关=\(autoImportFromBody) 通道=\(transport) 忙=\(isBusy)")
+                                + String(localized: "开关=\(autoImportFromBody) 通道=\(transport) 忙=\(isBusy)"))
             toastText = asset.isVideo
-                ? "相机里多了一段 \(asset.name)，点它可以转 Live 图"
-                : "相机里多了一张 \(asset.name)"
+                ? String(localized: "相机里多了一段 \(asset.name)，点它可以转 Live 图")
+                : String(localized: "相机里多了一张 \(asset.name)")
             return
         }
 
-        busyText = "回传 \(asset.name)"
+        busyText = String(localized: "回传 \(asset.name)")
         do {
             if asset.isVideo {
                 // 视频要整段落盘，不能走 fullImage（会整段读进内存）
                 let url = try await usb.downloadFile(for: asset) { ratio in
-                    self.busyText = "回传 \(asset.name) \(Int(ratio * 100))%"
+                    self.busyText = String(localized: "回传 \(asset.name) \(Int(ratio * 100))%")
                 }
                 defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
                 try await publishVideo(url: url, name: asset.name)
@@ -2112,9 +2112,9 @@ final class AppState: ObservableObject {
                 if shotOutput == .still {
                     // 纯净原片：整段回传 RAF 原件（只读内嵌 JPEG 那一段是拿不到原件的）。
                     // 预览从同一份字节里抽，只在内存里用来做缩略图。
-                    busyText = "回传 RAF 原件 \(asset.name)"
+                    busyText = String(localized: "回传 RAF 原件 \(asset.name)")
                     let url = try await usb.downloadFile(for: asset) { ratio in
-                        self.busyText = "回传 RAF 原件 \(Int(ratio * 100))%"
+                        self.busyText = String(localized: "回传 RAF 原件 \(Int(ratio * 100))%")
                     }
                     defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
                     let raw = try Data(contentsOf: url)   // 不用 mmap：临时目录马上要删
@@ -2147,7 +2147,7 @@ final class AppState: ObservableObject {
     private func archiveRAWForPost(_ asset: CameraAsset) async {
         do {
             let url = try await usb.downloadFile(for: asset) { ratio in
-                self.busyText = "留存 RAW \(asset.name) \(Int(ratio * 100))%"
+                self.busyText = String(localized: "留存 RAW \(asset.name) \(Int(ratio * 100))%")
             }
             defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
             let raw = try Data(contentsOf: url)
@@ -2187,7 +2187,7 @@ final class AppState: ObservableObject {
                                at: Date(),
                                note: "Live 图" + mark,
                                isLivePhoto: true)
-        toastText = "已存入相册 · \(artifact.diskSizeText) · 长按可播放\(mark)"
+        toastText = String(localized: "已存入相册 · \(artifact.diskSizeText) · 长按可播放\(mark)")
     }
 
     // MARK: - 拍到的照片怎么落地
@@ -2280,9 +2280,9 @@ final class AppState: ObservableObject {
 
         let mark = outcome.watermarked ? " · 含水印" : ""
         if outcome.wasSkipped {
-            toastText = "第 \(stillShotCount) 张 · 判定不需要动，原图直出\(mark)"
+            toastText = String(localized: "第 \(stillShotCount) 张 · 判定不需要动，原图直出\(mark)")
         } else {
-            toastText = "第 \(stillShotCount) 张 · \(outcome.plan.summary)\(mark)"
+            toastText = String(localized: "第 \(stillShotCount) 张 · \(outcome.plan.summary)\(mark)")
         }
 
         let detail = outcome.stats?.brief ?? "无体检数据"
@@ -2353,7 +2353,7 @@ final class AppState: ObservableObject {
             } else {
                 reason = "系统相册不收这个 RAW（压缩 RAW 常见）"
             }
-            libraryText = "\(reason) · 原件已留在 App 内"
+            libraryText = String(localized: "\(reason) · 原件已留在 App 内")
             DebugLog.shared.add("纯净原片：\(reason) · RAF 原件仍在 \(archived.lastPathComponent)（\(error.localizedDescription)）")
         }
 
@@ -2364,7 +2364,7 @@ final class AppState: ObservableObject {
                                note: "RAF 原件 · 未转 JPEG",
                                rawFileURL: archived)
         stillShotCount += 1
-        toastText = "第 \(stillShotCount) 张 · RAF 原件 · \(libraryText)"
+        toastText = String(localized: "第 \(stillShotCount) 张 · RAF 原件 · \(libraryText)")
         DebugLog.shared.add("纯净原片：\(archived.lastPathComponent) \(data.count)B · 保持 RAF 格式输出 · \(libraryText)")
     }
 
@@ -2450,7 +2450,7 @@ final class AppState: ObservableObject {
         lastArtifact = nil
         stillShotCount = 0
         skippedCount = 0
-        toastText = "已清除 App 内缓存 · 释放 \(ByteCountFormatter.string(fromByteCount: released, countStyle: .file))"
+        toastText = String(localized: "已清除 App 内缓存 · 释放 \(ByteCountFormatter.string(fromByteCount: released, countStyle: .file))")
         return released
     }
 
@@ -2482,7 +2482,7 @@ final class AppState: ObservableObject {
             do {
                 movie = try await item.loadTransferable(type: LibraryMovie.self)
             } catch {
-                throw FujiError.videoUnsupported("从相册读取失败：\(error.localizedDescription)。存在 iCloud 上的话，先在「照片」里打开一次。")
+                throw FujiError.videoUnsupported(String(localized: "从相册读取失败：\(error.localizedDescription)。存在 iCloud 上的话，先在「照片」里打开一次。"))
             }
             guard let movie else {
                 throw FujiError.videoUnsupported("没读到这段视频。存在 iCloud 上的话，先在「照片」里打开一次。")
@@ -2502,7 +2502,7 @@ final class AppState: ObservableObject {
         var failures: [String] = []
         var ok = 0
         for (index, item) in items.enumerated() {
-            busyText = "视频转 Live \(index + 1)/\(items.count)"
+            busyText = String(localized: "视频转 Live \(index + 1)/\(items.count)")
             do {
                 let movie: LibraryMovie? = try await item.loadTransferable(type: LibraryMovie.self)
                 guard let movie else {
@@ -2513,12 +2513,12 @@ final class AppState: ObservableObject {
                 ok += 1
             } catch {
                 DebugLog.shared.add("视频转 Live 失败：\(error.localizedDescription)")
-                failures.append("第 \(index + 1) 段：\(error.localizedDescription)")
+                failures.append(String(localized: "第 \(index + 1) 段：\(error.localizedDescription)"))
             }
         }
         busyText = nil
         if ok > 0 {
-            toastText = failures.isEmpty ? "已生成 \(ok) 张 Live 图" : "生成 \(ok) 张，失败 \(failures.count) 段"
+            toastText = failures.isEmpty ? String(localized: "已生成 \(ok) 张 Live 图") : String(localized: "生成 \(ok) 张，失败 \(failures.count) 段")
         }
         return failures
     }
@@ -2540,10 +2540,10 @@ final class AppState: ObservableObject {
 
         for (index, cell) in cells.enumerated() {
             guard let asset = assets.first(where: { $0.id == cell.id }) else {
-                failures.append("\(cell.name)：相机里找不到这个文件")
+                failures.append(String(localized: "\(cell.name)：相机里找不到这个文件"))
                 continue
             }
-            busyText = "导入素材 \(index + 1)/\(cells.count) · \(cell.name)"
+            busyText = String(localized: "导入素材 \(index + 1)/\(cells.count) · \(cell.name)")
             let dir = FileManager.default.temporaryDirectory
                 .appendingPathComponent("FujiLive-import-\(UUID().uuidString)", isDirectory: true)
             do {
@@ -2552,14 +2552,14 @@ final class AppState: ObservableObject {
 
                 if asset.isVideo {
                     let url = try await usb.downloadFile(for: asset) { ratio in
-                        self.busyText = "回传 \(asset.name) \(Int(ratio * 100))%"
+                        self.busyText = String(localized: "回传 \(asset.name) \(Int(ratio * 100))%")
                     }
                     defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
                     try await PhotoLibrarySaver.saveVideo(fileURL: url)
                     ok += 1
                 } else if asset.isRaw {
                     let url = try await usb.downloadFile(for: asset) { ratio in
-                        self.busyText = "回传 \(asset.name) \(Int(ratio * 100))%"
+                        self.busyText = String(localized: "回传 \(asset.name) \(Int(ratio * 100))%")
                     }
                     defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
                     let data = try Data(contentsOf: url)
@@ -2569,7 +2569,7 @@ final class AppState: ObservableObject {
                     ok += 1
                 } else {
                     let data = try await usb.fullImage(for: asset) { ratio in
-                        self.busyText = "回传 \(asset.name) \(Int(ratio * 100))%"
+                        self.busyText = String(localized: "回传 \(asset.name) \(Int(ratio * 100))%")
                     }
                     let out = dir.appendingPathComponent(asset.name)
                     try data.write(to: out)
@@ -2584,7 +2584,7 @@ final class AppState: ObservableObject {
 
         busyText = nil
         if ok > 0 {
-            toastText = failures.isEmpty ? "已导入 \(ok) 个文件" : "已导入 \(ok) 个，\(failures.count) 个失败"
+            toastText = failures.isEmpty ? String(localized: "已导入 \(ok) 个文件") : String(localized: "已导入 \(ok) 个，\(failures.count) 个失败")
         }
         return failures
     }
@@ -2666,7 +2666,7 @@ final class AppState: ObservableObject {
         }
         var failures: [String] = []
         for (index, file) in files.enumerated() {
-            busyText = "相机换模拟 \(index + 1)/\(files.count) · \(file.name)"
+            busyText = String(localized: "相机换模拟 \(index + 1)/\(files.count) · \(file.name)")
             progress?(index, files.count)
             do {
                 let jpeg = try await usb.convertRAF(url: file.url, sim: sim)
@@ -2691,7 +2691,7 @@ final class AppState: ObservableObject {
         busyText = nil
         progress?(files.count, files.count)
         if failures.isEmpty, !files.isEmpty {
-            toastText = "\(files.count) 张已按 \(sim.title) 出片"
+            toastText = String(localized: "\(files.count) 张已按 \(sim.title) 出片")
         }
         return failures
     }

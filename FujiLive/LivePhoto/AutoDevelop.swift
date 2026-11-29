@@ -322,7 +322,7 @@ struct DevelopOutcome {
     var note: String {
         let mark = watermarked ? " · 水印" : ""
         if wasSkipped { return "未改动 · 原图直出" + mark }
-        return "\(strength.title)修 · \(plan.summary)" + mark
+        return String(localized: "\(strength.title)修 · \(plan.summary)") + mark
     }
 }
 

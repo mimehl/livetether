@@ -171,7 +171,7 @@ final class VideoFrameExtractor {
         do {
             return try await generator.image(at: time).image
         } catch {
-            throw FujiError.videoUnsupported("取帧失败：\(error.localizedDescription)")
+            throw FujiError.videoUnsupported(String(localized: "取帧失败：\(error.localizedDescription)"))
         }
     }
 
@@ -236,7 +236,7 @@ final class VideoLivePhotoBuilder {
             generator.requestedTimeToleranceAfter = .zero
             coverImage = try await generator.image(at: coverTime).image
         } catch {
-            throw FujiError.videoUnsupported("截取封面帧失败：\(error.localizedDescription)")
+            throw FujiError.videoUnsupported(String(localized: "截取封面帧失败：\(error.localizedDescription)"))
         }
 
         // 2. 裁出所选片段
@@ -314,7 +314,7 @@ final class VideoLivePhotoBuilder {
             throw FujiError.videoUnsupported("拼接至少要 2 段视频。单个视频请用「视频转 Live」。")
         }
         guard clips.count <= 4 else {
-            throw FujiError.videoUnsupported("拼接最多 4 段视频，当前 \(clips.count) 段。")
+            throw FujiError.videoUnsupported(String(localized: "拼接最多 4 段视频，当前 \(clips.count) 段。"))
         }
         // 分屏是同时播放，成片时长 = 最长那段；UI 已把各段时长同步成一致
         let playSpan = clips.map(\.duration).max() ?? 0
@@ -324,7 +324,7 @@ final class VideoLivePhotoBuilder {
         }
 
         // 1. 逐段解析
-        progress?("解析 \(clips.count) 段视频")
+        progress?(String(localized: "解析 \(clips.count) 段视频"))
         struct Source {
             let asset: AVURLAsset
             let videoTrack: AVAssetTrack
@@ -342,19 +342,19 @@ final class VideoLivePhotoBuilder {
             do {
                 duration = try await asset.load(.duration).seconds
             } catch {
-                throw FujiError.videoUnsupported("第 \(index + 1) 段视频打不开，文件可能损坏或格式不支持。")
+                throw FujiError.videoUnsupported(String(localized: "第 \(index + 1) 段视频打不开，文件可能损坏或格式不支持。"))
             }
             guard duration > 0 else {
-                throw FujiError.videoUnsupported("第 \(index + 1) 段视频时长为 0，文件可能损坏。")
+                throw FujiError.videoUnsupported(String(localized: "第 \(index + 1) 段视频时长为 0，文件可能损坏。"))
             }
             guard let videoTrack = try await asset.loadTracks(withMediaType: .video).first else {
-                throw FujiError.videoUnsupported("第 \(index + 1) 段视频里没有画面轨。")
+                throw FujiError.videoUnsupported(String(localized: "第 \(index + 1) 段视频里没有画面轨。"))
             }
 
             let start = min(max(clip.start, 0), max(duration - clip.duration, 0))
             let span = min(clip.duration, max(duration - start, 0))
             guard span > 0.3 else {
-                throw FujiError.videoUnsupported("第 \(index + 1) 段能截的画面太短，换个起点或换一段。")
+                throw FujiError.videoUnsupported(String(localized: "第 \(index + 1) 段能截的画面太短，换个起点或换一段。"))
             }
 
             sources.append(Source(asset: asset,

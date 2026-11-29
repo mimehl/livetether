@@ -108,7 +108,7 @@ struct LiveViewScreen: View {
 
     private var statusLine: String {
         var parts: [String] = [app.isLiveViewOn ? "取景中" : "取景未开启"]
-        parts.append("尺寸 \(app.liveViewSize.title)")
+        parts.append(String(localized: "尺寸 \(app.liveViewSize.title)"))
         if app.isRecording { parts.append("录制中") }
         return parts.joined(separator: " · ")
     }
@@ -399,7 +399,7 @@ private struct LiveRotationControls: View {
                 .accessibilityLabel(
                     store.manualTurns == 0
                         ? "旋转画面 90 度"
-                        : "再转 90 度，当前 \(store.manualTurns * 90) 度"
+                        : String(localized: "再转 90 度，当前 \(store.manualTurns * 90) 度")
                 )
             }
         }

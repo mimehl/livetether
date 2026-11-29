@@ -85,7 +85,7 @@ struct VideoStitchEditorView: View {
                 .padding(16)
             }
             .background(Color.pageBackground)
-            .navigationTitle("\(session.clips.count) 段拼接 Live 图")
+            .navigationTitle(String(localized: "\(session.clips.count) 段拼接 Live 图"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -171,7 +171,7 @@ struct VideoStitchEditorView: View {
                         .foregroundStyle(.red)
                 }
                 Spacer()
-                Text("\(session.clips.count) 段同框 · 画幅自适应")
+                Text(String(localized: "\(session.clips.count) 段同框 · 画幅自适应"))
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.tertiary)
             }
@@ -282,7 +282,7 @@ struct VideoStitchEditorView: View {
             } else {
                 VStack(spacing: 8) {
                     HStack {
-                        Text("第 \(index + 1) 段")
+                        Text(String(localized: "第 \(index + 1) 段"))
                             .font(.subheadline.weight(.semibold))
                         Text(session.clips[index].name)
                             .font(.caption)
@@ -310,7 +310,7 @@ struct VideoStitchEditorView: View {
 
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
-                Text("第 \(index + 1) 段")
+                Text(String(localized: "第 \(index + 1) 段"))
                     .font(.subheadline.weight(.semibold))
                 Text(session.clips[index].name)
                     .font(.caption)

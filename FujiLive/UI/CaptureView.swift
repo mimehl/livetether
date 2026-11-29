@@ -263,7 +263,7 @@ struct CaptureView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("同时留 RAW（后期换模拟）")
                             .font(.subheadline.weight(.semibold))
-                        Text("拍 RAW 时，除了出成片，再多回传一份 .RAF 原件到图库 → RAW 后期。每张多 1–3 秒、约 50MB，只保留最近 \(RAFStore.keepLimit) 张。")
+                        Text(String(localized: "拍 RAW 时，除了出成片，再多回传一份 .RAF 原件到图库 → RAW 后期。每张多 1–3 秒、约 50MB，只保留最近 \(RAFStore.keepLimit) 张。"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -379,7 +379,7 @@ struct CaptureView: View {
 
     private var launcherDetail: String {
         if !app.isConnected { return "连上相机后可进入" }
-        if app.isLiveViewOn { return "取景中 · 尺寸 \(app.liveViewSize.title) · 点开铺满全屏" }
+        if app.isLiveViewOn { return String(localized: "取景中 · 尺寸 \(app.liveViewSize.title) · 点开铺满全屏") }
         return "点开铺满全屏 · 画面按原比例完整显示"
     }
 
@@ -396,7 +396,7 @@ struct CaptureView: View {
             HStack(spacing: 8) {
                 Image(systemName: "square.stack.3d.down.right")
                     .foregroundStyle(Color.fuji)
-                Text("本次已存 \(app.stillShotCount) 张")
+                Text(String(localized: "本次已存 \(app.stillShotCount) 张"))
                     .font(.subheadline.weight(.semibold))
                 Spacer()
                 if let shot = app.lastShot {
@@ -682,7 +682,7 @@ struct CaptureView: View {
         case .usb:
             if app.isTetherMode {
                 if app.awaitingBodyShutter {
-                    return "已切到「等机身快门」：现在按机身快门，\(app.shotOutput.afterShutterHint)。"
+                    return String(localized: "已切到「等机身快门」：现在按机身快门，\(app.shotOutput.afterShutterHint)。")
                 }
                 if isDevelopMode {
                     return "机身按快门 → 自动回传 → 体检 → 只补它补不了的地方 → 存静图。\n判定不需要动的会原样存，不重编码。这个按钮会先试一次电脑快门，试不通自动切到「等机身快门」。"

@@ -318,7 +318,7 @@ struct SettingsView: View {
                 }
                 Button("取消", role: .cancel) {}
             } message: {
-                Text("只删 App 沙盒内的缓存：RAF 归档、留底原图、直出记录、分享缓存和日志，释放约 \(storageText)。\n\n系统相册完全不受影响。想长期保留 RAW 的话，建议先在图库 → RAW 后期里长按导出到「文件」。")
+                Text(String(localized: "只删 App 沙盒内的缓存：RAF 归档、留底原图、直出记录、分享缓存和日志，释放约 \(storageText)。\n\n系统相册完全不受影响。想长期保留 RAW 的话，建议先在图库 → RAW 后期里长按导出到「文件」。"))
             }
             .alert("现在把相机转成竖拍", isPresented: $app.rotationCheckPrompt) {
                 Button("已转好，继续") { app.continueRotationCheck() }
@@ -490,7 +490,7 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
         case .ready(let name):
-            Label("当前地点：\(name)", systemImage: "location.fill")
+            Label(String(localized: "当前地点：\(name)"), systemImage: "location.fill")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         case .denied:
@@ -506,7 +506,7 @@ struct SettingsView: View {
                 .font(.caption)
             }
         case .unavailable(let reason):
-            Label("暂时取不到地点（\(reason)），下一张会再试", systemImage: "location.slash")
+            Label(String(localized: "暂时取不到地点（\(reason)），下一张会再试"), systemImage: "location.slash")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

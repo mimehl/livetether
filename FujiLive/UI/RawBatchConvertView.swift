@@ -60,7 +60,7 @@ struct RawBatchConvertView: View {
                     }
                 } header: {
                     HStack {
-                        Text("已选 \(selected.count)/\(files.count) 张")
+                        Text(String(localized: "已选 \(selected.count)/\(files.count) 张"))
                         Spacer()
                         Button(selected.count == files.count ? "全不选" : "全选") {
                             selected = selected.count == files.count ? [] : Set(files.map(\.id))
@@ -100,13 +100,13 @@ struct RawBatchConvertView: View {
                     Section {
                         if running {
                             ProgressView(value: Double(done), total: Double(max(1, total)))
-                            Text("\(done)/\(total) · 相机正在逐张渲染")
+                            Text(String(localized: "\(done)/\(total) · 相机正在逐张渲染"))
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                         if finished {
                             Text(failures.isEmpty
                                  ? "全部完成，已存到相册。"
-                                 : "完成 \(done) 张，失败 \(failures.count) 张")
+                                 : String(localized: "完成 \(done) 张，失败 \(failures.count) 张"))
                                 .font(.subheadline)
                                 .foregroundStyle(failures.isEmpty ? .green : .orange)
                             ForEach(failures.prefix(5), id: \.self) { line in
@@ -138,7 +138,7 @@ struct RawBatchConvertView: View {
                 Button("继续转换") { start() }
                 Button("取消", role: .cancel) {}
             } message: {
-                Text("当前电量 \(app.cameraBattery ?? 0)%。RAW 转换模式下相机会持续耗电，批量中途断电可能让相机卡住，建议先充电。")
+                Text(String(localized: "当前电量 \(app.cameraBattery ?? 0)%。RAW 转换模式下相机会持续耗电，批量中途断电可能让相机卡住，建议先充电。"))
             }
         }
     }

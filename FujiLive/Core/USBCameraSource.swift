@@ -263,7 +263,7 @@ final class USBCameraSource: NSObject {
                     let (rdata, rresp, _) = try await sendPTPTracking(0x1015, params: [0xD185], timeout: 6)
                     if rresp?.isOK == true, rdata.count >= RawConversionProfile.minimumLength {
                         isRAWConversionMode = true
-                        deviceInfo = "\(deviceName) · RAW 转换模式"
+                        deviceInfo = String(localized: "\(deviceName) · RAW 转换模式")
                         DebugLog.shared.add("USB 探测：RAW 转换模式 — 0xD185 返回 \(rdata.count)B")
                     } else {
                         DebugLog.shared.add("USB 探测：0xD185 返回 0x\(String(rresp?.code ?? 0xFFFF, radix: 16))，非 RAW 转换模式")
@@ -280,9 +280,9 @@ final class USBCameraSource: NSObject {
                 // 存储数为 0 = 相机确实不把卡暴露出来（tether 模式的典型表现）；
                 // 有存储但还是没对象 = 卡是空的。两种情况都用 PTP 拍照这条路。
                 if let n = probe.storageCount, n > 0 {
-                    deviceInfo = "\(deviceName) · PTP 已通 · 存储卡为空"
+                    deviceInfo = String(localized: "\(deviceName) · PTP 已通 · 存储卡为空")
                 } else {
-                    deviceInfo = "\(deviceName) · TETHER 模式（相机不暴露存储卡）"
+                    deviceInfo = String(localized: "\(deviceName) · TETHER 模式（相机不暴露存储卡）")
                 }
                 setState(.ready)
                 DebugLog.shared.add("USB 就绪（TETHER）：\(deviceInfo)")
@@ -450,7 +450,7 @@ final class USBCameraSource: NSObject {
               !fresh.isVideo else {
             let fresh = rebuilt.first(where: { !before.contains($0.id) })
             DebugLog.shared.add("USB 轮询：新文件 \(fresh?.name ?? "?") 未自动处理"
-                                + "（视频=\(fresh?.isVideo ?? false) 已处理过=\(fresh?.id == lastAutoImportedID)）")
+                                + String(localized: "（视频=\(fresh?.isVideo ?? false) 已处理过=\(fresh?.id == lastAutoImportedID)）"))
             return
         }
 
@@ -588,10 +588,10 @@ final class USBCameraSource: NSObject {
         hiddenRawCount = duplicateRaw
 
         var info = deviceName
-        if photoCount > 0 { info += " · \(photoCount) 张" }
-        if rawCount > 0 { info += " · \(rawCount) 张 RAW" }
-        if videoCount > 0 { info += " · \(videoCount) 段视频" }
-        if hiddenRawCount > 0 { info += "（\(hiddenRawCount) 张 RAW 与 JPEG 同名，已折叠）" }
+        if photoCount > 0 { info += String(localized: " · \(photoCount) 张") }
+        if rawCount > 0 { info += String(localized: " · \(rawCount) 张 RAW") }
+        if videoCount > 0 { info += String(localized: " · \(videoCount) 段视频") }
+        if hiddenRawCount > 0 { info += String(localized: "（\(hiddenRawCount) 张 RAW 与 JPEG 同名，已折叠）") }
         deviceInfo = info
 
         return result
@@ -644,7 +644,7 @@ final class USBCameraSource: NSObject {
         }
 
         if total > 0, Int64(range.offset + range.length) > total {
-            throw FujiError.rawNoPreview("\(asset.name) 头部记录的预览长度超出文件大小。")
+            throw FujiError.rawNoPreview(String(localized: "\(asset.name) 头部记录的预览长度超出文件大小。"))
         }
 
         DebugLog.shared.add("USB RAW：跳过马赛克数据，只读内嵌 JPEG \(range.offset)+\(range.length) / 共 \(total) 字节")
@@ -665,7 +665,7 @@ final class USBCameraSource: NSObject {
 
         guard buffer.count == range.length else {
             // 半截 JPEG 交给解码器只会得到一个「解码失败」，不如把实际字节数说清楚
-            throw FujiError.rawNoPreview("内嵌预览只读到 \(buffer.count) / \(range.length) 字节，数据不完整。")
+            throw FujiError.rawNoPreview(String(localized: "内嵌预览只读到 \(buffer.count) / \(range.length) 字节，数据不完整。"))
         }
         return try RAWPreview.validatedJPEG(buffer)
     }
@@ -841,7 +841,7 @@ final class USBCameraSource: NSObject {
             guard reply.response?.isOK ?? false else {
                 return ShutterAttempt(accepted: false,
                                       mechanism: "PTP 0x100E",
-                                      detail: "相机回了 \(label)")
+                                      detail: String(localized: "相机回了 \(label)"))
             }
             return ShutterAttempt(accepted: true,
                                   mechanism: "PTP 0x100E",
@@ -974,27 +974,27 @@ final class USBCameraSource: NSObject {
             return report(false)
         }
 
-        log("设备「\(deviceName)」 · hasOpenSession=\(cam.hasOpenSession)")
+        log(String(localized: "设备「\(deviceName)」 · hasOpenSession=\(cam.hasOpenSession)"))
         log("capabilities「\(cam.capabilities)」")
-        log("存储卡里可见对象：\(cam.mediaFiles?.count ?? 0) 个")
+        log(String(localized: "存储卡里可见对象：\(cam.mediaFiles?.count ?? 0) 个"))
 
         // 1. GetDeviceInfo —— 整条链路的试金石
         do {
             let r = try await sendPTP(PTPTether.Opcode.getDeviceInfo, timeout: timeout)
             let label = r.response?.label ?? "无响应容器"
-            log("GetDeviceInfo(0x1001) → \(label)，数据 \(r.data.count)B")
+            log(String(localized: "GetDeviceInfo(0x1001) → \(label)，数据 \(r.data.count)B"))
             let accepted = r.response?.isOK ?? true
             if accepted, r.data.count >= 10 {
                 didReadInfo = true
                 let info = PTPTether.parseDeviceInfo(r.data)
                 parsed = info
                 info.summary.forEach(log)
-                log("原始数据 \(r.data.hexDump(limit: 96))")
+                log(String(localized: "原始数据 \(r.data.hexDump(limit: 96))"))
             } else if !r.data.isEmpty {
-                log("有 \(r.data.count)B 数据但不是 OK 响应，原始 \(r.data.hexDump(limit: 64))")
+                log(String(localized: "有 \(r.data.count)B 数据但不是 OK 响应，原始 \(r.data.hexDump(limit: 64))"))
             }
         } catch {
-            log("GetDeviceInfo 失败：\(error.localizedDescription)")
+            log(String(localized: "GetDeviceInfo 失败：\(error.localizedDescription)"))
         }
 
         // 2. GetStorageIDs —— 判断相机到底还暴不暴露存储
@@ -1022,7 +1022,7 @@ final class USBCameraSource: NSObject {
                 log("GetStorageIDs(0x1004) → \(r.response?.label ?? "-") · 无数据")
             }
         } catch {
-            log("GetStorageIDs 失败：\(error.localizedDescription)")
+            log(String(localized: "GetStorageIDs 失败：\(error.localizedDescription)"))
         }
 
         // 3. 结论
@@ -1033,7 +1033,7 @@ final class USBCameraSource: NSObject {
                 if supported { return "是" }
                 return info.truncatedAt == nil ? "否" : "未知（数据不完整）"
             }
-            log("富士厂商扩展（VendorExtensionID=0x0E 或描述含 fujifilm）：\(verdict(info.isFujiVendor))")
+            log(String(localized: "富士厂商扩展（VendorExtensionID=0x0E 或描述含 fujifilm）：\(verdict(info.isFujiVendor))"))
             log("支持 0x100E 软件触发快门：\(verdict(info.supports(PTPTether.Opcode.initiateCapture)))")
             log("支持 0x101C 开始开放拍摄（取景）：\(verdict(info.supports(PTPTether.Opcode.initiateOpenCapture)))")
             log("支持 0x1018 结束开放拍摄：\(verdict(info.supports(PTPTether.Opcode.terminateOpenCapture)))")
@@ -1331,7 +1331,7 @@ final class USBCameraSource: NSObject {
             // 固件不支持分段读 → 退回整段 GetObject，但要先挡住会爆内存的大文件
             if size > 400 * 1024 * 1024 {
                 throw FujiError.tetherNoNewObject(
-                    "这台机身不支持分段下载，\(size / 1024 / 1024) MB 的片段整段读进内存会崩。请把片段录短一点。")
+                    String(localized: "这台机身不支持分段下载，\(size / 1024 / 1024) MB 的片段整段读进内存会崩。请把片段录短一点。"))
             }
             DebugLog.shared.add("联机：分段读不可用，改整段读 \(filename)")
             let obj = try await sendPTP(PTPTether.Opcode.getObject, params: [handle], timeout: 300)
@@ -1606,7 +1606,7 @@ final class USBCameraSource: NSObject {
         }
 
         DebugLog.shared.add("联机拍摄：\(Int(window)) 秒内没有新对象（\(how)）")
-        throw FujiError.tetherSoftShutterUnusable("\(how)，\(Int(window)) 秒内没有产生新照片")
+        throw FujiError.tetherSoftShutterUnusable(String(localized: "\(how)，\(Int(window)) 秒内没有产生新照片"))
     }
 
 
@@ -2055,8 +2055,8 @@ final class USBCameraSource: NSObject {
             _ = await terminateOpenCapture(tx: openCaptureTx, attempts: 2)
         }
         DebugLog.shared.add(openCaptureTx == nil
-                            ? "\(scene)：取景流已关，PTP 会话保留"
-                            : "\(scene)：取景流没关上（相机仍忙），下次连接会先收尾")
+                            ? String(localized: "\(scene)：取景流已关，PTP 会话保留")
+                            : String(localized: "\(scene)：取景流没关上（相机仍忙），下次连接会先收尾"))
     }
 
     private func runLiveViewLoop(token: Int) async {
@@ -2215,7 +2215,7 @@ final class USBCameraSource: NSObject {
                                                                params: [0, 0], timeout: 8)
                         let relabel = reopen?.response?.label ?? "无响应容器"
                         if let tx = reopen?.tx, reopen?.response?.isOK ?? false { openCaptureTx = tx }
-                        diag += " · 重开 0x101C→\(relabel)"
+                        diag += String(localized: " · 重开 0x101C→\(relabel)")
                         DebugLog.shared.add("取景：重开 0x101C → \(relabel)")
                     } else {
                         diag += " · 旧会话关不掉（相机忙）"
@@ -2262,7 +2262,7 @@ final class USBCameraSource: NSObject {
 
         var failure: String?
         if frames == 0 {
-            failure = "没取到画面：\(diag)。请确认机身档位不在回放、且没有被别的软件占用。"
+            failure = String(localized: "没取到画面：\(diag)。请确认机身档位不在回放、且没有被别的软件占用。")
         }
         finishLiveView(token: token, failure: failure)
     }

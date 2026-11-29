@@ -116,7 +116,7 @@ final class PTPIPConnection: @unchecked Sendable {
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             conn.send(content: data, completion: .contentProcessed { error in
                 if let error {
-                    continuation.resume(throwing: FujiError.handshakeStep("发送 \(label)", error.localizedDescription))
+                    continuation.resume(throwing: FujiError.handshakeStep(String(localized: "发送 \(label)"), error.localizedDescription))
                 } else {
                     DebugLog.shared.add("→ \(label)  \(data.count)B  \(data.prefix(32).hexDump(limit: 32))")
                     continuation.resume()
@@ -131,7 +131,7 @@ final class PTPIPConnection: @unchecked Sendable {
         let header = try await readExact(4)
         let size = Int(header.leUInt32(0))
         guard size >= 8 else {
-            throw FujiError.malformedFrame("长度前缀 \(size) 小于最小值 8")
+            throw FujiError.malformedFrame(String(localized: "长度前缀 \(size) 小于最小值 8"))
         }
         guard size <= 48 * 1024 * 1024 else {
             throw FujiError.frameTooLarge(size)

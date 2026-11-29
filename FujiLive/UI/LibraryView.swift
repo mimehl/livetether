@@ -127,7 +127,7 @@ struct LibraryView: View {
                 .foregroundStyle(.quaternary)
             Text("还没有 RAW 文件")
                 .font(.title3.weight(.semibold))
-            Text("把机身图像质量设为 RAW，拍摄页选「原图」拍几张；或从相册/文件导入 RAW 原件。\nApp 最多保留最近 \(RAFStore.keepLimit) 张，超出会自动淘汰最旧的。")
+            Text(String(localized: "把机身图像质量设为 RAW，拍摄页选「原图」拍几张；或从相册/文件导入 RAW 原件。\nApp 最多保留最近 \(RAFStore.keepLimit) 张，超出会自动淘汰最旧的。"))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -174,7 +174,7 @@ struct LibraryView: View {
                 }
             } header: {
                 HStack {
-                    Text("\(files.count) 张 · \(Self.bytesText(totalBytes))")
+                    Text(String(localized: "\(files.count) 张 · \(Self.bytesText(totalBytes))"))
                     Spacer()
                     Menu {
                         Button { showAlbumPicker = true } label: {
@@ -234,7 +234,7 @@ struct LibraryView: View {
                             guard let cam = app.currentCameraModel, !cam.isEmpty else { return false }
                             return !rafModel.contains(cam)
                         }()
-                        Text(mismatch ? "其它机身 · \(rafModel)" : rafModel)
+                        Text(mismatch ? String(localized: "其它机身 · \(rafModel)") : rafModel)
                             .font(.system(size: 8, weight: .bold))
                             .foregroundStyle(mismatch ? .orange : .secondary)
                             .padding(.horizontal, 5).padding(.vertical, 2)
@@ -280,9 +280,9 @@ struct LibraryView: View {
         files = RAFStore.recent()
         loadModels()
         if ok > 0 {
-            toast(failed > 0 ? "已导入 \(ok) 张 RAW，\(failed) 张跳过" : "已导入 \(ok) 张 RAW")
+            toast(failed > 0 ? String(localized: "已导入 \(ok) 张 RAW，\(failed) 张跳过") : String(localized: "已导入 \(ok) 张 RAW"))
         } else {
-            toast("没有导入成功（\(failed) 张不是可用的 RAW）")
+            toast(String(localized: "没有导入成功（\(failed) 张不是可用的 RAW）"))
         }
     }
 
@@ -306,9 +306,9 @@ struct LibraryView: View {
         files = RAFStore.recent()
         loadModels()
         if ok > 0 {
-            toast(skipped > 0 ? "已导入 \(ok) 张，\(skipped) 个文件跳过（不是 RAW）" : "已导入 \(ok) 张 RAW")
+            toast(skipped > 0 ? String(localized: "已导入 \(ok) 张，\(skipped) 个文件跳过（不是 RAW）") : String(localized: "已导入 \(ok) 张 RAW"))
         } else if skipped > 0 {
-            toast("没有导入：\(skipped) 个文件不是 RAW")
+            toast(String(localized: "没有导入：\(skipped) 个文件不是 RAW"))
         }
     }
 

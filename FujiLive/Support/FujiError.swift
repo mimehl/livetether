@@ -72,7 +72,7 @@ enum FujiError: LocalizedError {
         case .connectTimeout:
             return String(localized: "连接超时（无线遥控默认端口 55740）。请确认手机与相机在同一 Wi-Fi、机身处于无线通信模式；机身指示灯橙色闪烁表示它正在等软件连接。")
         case .handshakeStep(let step, let detail):
-            return "握手失败于「\(step)」：\(detail)"
+            return String(localized: "握手失败于「\(step)」：\(detail)")
         case .registrationRejected:
             return String(localized: "相机拒绝注册。请查看机身屏幕，如果有提示请按 OK 允许连接；也可能需要在机身菜单里清除已注册设备后重试。")
         case .wifiConnectFailed(let host, let port, let detail):
@@ -95,9 +95,9 @@ enum FujiError: LocalizedError {
             橙灯闪等软件连接、绿灯闪可以联机。
             """
         case .frameTooLarge(let size):
-            return "收到异常报文长度 \(size) 字节，协议可能不匹配。"
+            return String(localized: "收到异常报文长度 \(size) 字节，协议可能不匹配。")
         case .malformedFrame(let detail):
-            return "报文解析失败：\(detail)"
+            return String(localized: "报文解析失败：\(detail)")
         case .cameraBusy:
             return String(localized: "相机忙，请稍后重试。")
         case .imageDecodeFailed:
@@ -105,7 +105,7 @@ enum FujiError: LocalizedError {
         case .photoLibraryDenied:
             return String(localized: "没有相册写入权限。请到「设置 → FujiLive → 照片」里允许添加照片。")
         case .writeFailed(let detail):
-            return "写入失败：\(detail)"
+            return String(localized: "写入失败：\(detail)")
         case .cancelled:
             return String(localized: "操作已取消。")
 
@@ -114,7 +114,7 @@ enum FujiError: LocalizedError {
         case .usbPermissionDenied:
             return String(localized: "没有获得访问外部相机的权限。请到「设置 → FujiLive → 相机」里打开开关，然后重新连接。")
         case .usbSessionFailed(let detail):
-            return "打开相机会话失败：\(detail)"
+            return String(localized: "打开相机会话失败：\(detail)")
         case .usbEmptyCatalog:
             return String(localized: "连上了相机，但一张照片都没读到。常见原因：存储卡是空的、相机刚切到 USB 模式还在初始化，或者首次连接的系统授权弹窗还没点「允许」。稍等几秒重新连接一次通常就好了。")
         case .usbTimeout:
@@ -122,19 +122,19 @@ enum FujiError: LocalizedError {
         case .usbNoThumbnail:
             return String(localized: "这张照片没有缩略图。直接点开它仍然可以生成 Live 图。")
         case .usbReadIncomplete(let got, let expect):
-            return "照片没下完：只收到 \(got) / \(expect) 字节。多半是线材接触不良，换一根数据线试试。"
+            return String(localized: "照片没下完：只收到 \(got) / \(expect) 字节。多半是线材接触不良，换一根数据线试试。")
         case .videoUnsupported(let detail):
-            return "这段视频处理不了：\(detail)"
+            return String(localized: "这段视频处理不了：\(detail)")
         case .videoExportFailed(let detail):
-            return "导出失败：\(detail)"
+            return String(localized: "导出失败：\(detail)")
         case .fileImportFailed(let detail):
-            return "读取文件失败：\(detail)\n\n如果文件在 iCloud Drive 上还没下载到本机，先在「文件」App 里点一下它，等下载完再试。"
+            return String(localized: "读取文件失败：\(detail)\n\n如果文件在 iCloud Drive 上还没下载到本机，先在「文件」App 里点一下它，等下载完再试。")
         case .fileNothingUsable:
             return String(localized: "选中的文件里没有能处理的内容。支持 JPEG / HEIC 照片、RAF / DNG 等 RAW，以及 MOV / MP4 视频。")
         case .rawUnsupported(let count):
-            return "这 \(count) 个 RAW 没能取出内嵌预览。\n\n系统相册只认「未压缩 RAW」，所以本 app 读的是 RAW 里那张全分辨率 JPEG（画质等同机身直出）。取不到通常是文件不完整，或者机型用了少见的封装。可以试试：重新从卡里拷一份、在机身把「RAW 录制类型」改成「无压缩」，或直接拍 FINE 质量的 JPEG。"
+            return String(localized: "这 \(count) 个 RAW 没能取出内嵌预览。\n\n系统相册只认「未压缩 RAW」，所以本 app 读的是 RAW 里那张全分辨率 JPEG（画质等同机身直出）。取不到通常是文件不完整，或者机型用了少见的封装。可以试试：重新从卡里拷一份、在机身把「RAW 录制类型」改成「无压缩」，或直接拍 FINE 质量的 JPEG。")
         case .rawNoPreview(let detail):
-            return "取不到这张 RAW 的内嵌预览：\(detail)\n\niOS 18 只能解未压缩 RAF；如果机身用的是无损/有损压缩 RAW，本 app 会改读文件里那张全尺寸 JPEG。"
+            return String(localized: "取不到这张 RAW 的内嵌预览：\(detail)\n\niOS 18 只能解未压缩 RAF；如果机身用的是无损/有损压缩 RAW，本 app 会改读文件里那张全尺寸 JPEG。")
         case .tetherShutterRejected(let detail):
             return """
             相机没有接受软件快门。

@@ -141,9 +141,9 @@ struct VideoAutoPreset: Codable, Equatable {
 
         let segment: String
         switch segmentAnchor {
-        case .tail:   segment = "取视频最后 \(seconds) 秒"
-        case .head:   segment = "取视频开头 \(seconds) 秒"
-        case .middle: segment = "取视频正中 \(seconds) 秒"
+        case .tail:   segment = String(localized: "取视频最后 \(seconds) 秒")
+        case .head:   segment = String(localized: "取视频开头 \(seconds) 秒")
+        case .middle: segment = String(localized: "取视频正中 \(seconds) 秒")
         }
 
         let cover: String

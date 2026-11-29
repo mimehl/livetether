@@ -42,7 +42,7 @@ code. CI runs the same command on every PR.
   bodies: X-T5, X-T50, X100VI, X-S20, X-H2…
 * Whether compressed RAW (lossless/lossy) can still be converted on your body.
 * Diagnosing "ImageCaptureCore can't see the camera" cases.
-* Localisation (the UI is Chinese-only today).
+* Localisation: English and Simplified Chinese ship today; adding a language is one column in `FujiLive/Localizable.xcstrings`.
 
 ## Style
 

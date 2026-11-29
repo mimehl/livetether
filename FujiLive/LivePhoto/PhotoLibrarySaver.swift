@@ -100,7 +100,7 @@ final class PhotoLibrarySaver {
         // 写死一个词会把日志带偏 —— 22:46 排查时就被「直出怎么存了原图」绕了一圈。
         // 只有 RAF 原件才加后缀，方便一眼分辨这张有没有被换成 JPEG。
         DebugLog.shared.add("已存入相册 \(fileURL.lastPathComponent)"
-                            + (label.isEmpty ? "" : " · \(label) · 未转 JPEG"))
+                            + (label.isEmpty ? "" : String(localized: " · \(label) · 未转 JPEG")))
     }
 
     /// 视频原样入相册。联机拍摄模式下机身录的 MOV 不再拆成 Live 图，

@@ -58,7 +58,7 @@ enum RawConversionError: LocalizedError {
             }
             return "读取转换配置失败（0x\(String(format: "%04X", c))）。"
         case .unsupportedProfile(let n):
-            return "这台机身的转换配置格式暂不支持（\(n) 字节）。目前只适配 629 字节的机型（X-M5 等）。"
+            return String(localized: "这台机身的转换配置格式暂不支持（\(n) 字节）。目前只适配 629 字节的机型（X-M5 等）。")
         case .profileWriteRejected(let c):
             return "写回转换配置失败（0x\(String(format: "%04X", c))）。"
         case .triggerRejected(let c):
@@ -68,7 +68,7 @@ enum RawConversionError: LocalizedError {
         case .downloadRejected(let c):
             return "下载转换结果失败（0x\(String(format: "%04X", c))）。"
         case .notJPEG(let n):
-            return "相机返回的数据不是 JPEG（\(n) 字节）。"
+            return String(localized: "相机返回的数据不是 JPEG（\(n) 字节）。")
         case .underlying(let msg):
             return msg
         }

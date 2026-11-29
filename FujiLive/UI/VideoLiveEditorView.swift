@@ -259,7 +259,7 @@ struct VideoLiveEditorView: View {
                     .font(.caption.monospacedDigit().weight(.semibold))
                     .foregroundStyle(Color.fuji)
                 Spacer()
-                Text("源片 \(timeText(total)) · 点画面播放")
+                Text(String(localized: "源片 \(timeText(total)) · 点画面播放"))
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.tertiary)
             }
@@ -389,7 +389,7 @@ struct VideoLiveEditorView: View {
                 }
             }
 
-            Text("当前预设：\(app.videoPreset.summary)")
+            Text(String(localized: "当前预设：\(app.videoPreset.summary)"))
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -508,7 +508,7 @@ struct VideoLiveEditorView: View {
     private func coverTitle(_ anchor: VideoCoverAnchor) -> String {
         guard anchor == .beforeEnd else { return anchor.title }
         let seconds = String(format: "%.1f", app.videoPreset.beforeEndSeconds)
-        return "结束前\(seconds)s"
+        return String(localized: "结束前\(seconds)s")
     }
 
     private func moveSegment(to anchor: VideoSegmentAnchor) {

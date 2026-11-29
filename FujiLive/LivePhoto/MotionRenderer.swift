@@ -202,7 +202,7 @@ final class MotionRenderer {
             let status = CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pixelBuffer)
             guard status == kCVReturnSuccess, let buffer = pixelBuffer else {
                 writer.cancelWriting()
-                throw FujiError.writeFailed("取不到像素缓冲（\(status)）")
+                throw FujiError.writeFailed(String(localized: "取不到像素缓冲（\(status)）"))
             }
 
             context.render(frame, to: buffer, bounds: renderBounds, colorSpace: colorSpace)

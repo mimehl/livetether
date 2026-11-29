@@ -53,7 +53,7 @@ struct VideoToLiveView: View {
             guard !items.isEmpty else { return }
             start(items)
         }
-        .alert("有 \(failures.count) 段没成功", isPresented: $showFailures) {
+        .alert(String(localized: "有 \(failures.count) 段没成功"), isPresented: $showFailures) {
             Button("知道了", role: .cancel) {}
         } message: {
             Text(failures.prefix(3).joined(separator: "\n"))
@@ -201,7 +201,7 @@ struct VideoToLiveView: View {
     private var resultCard: some View {
         HStack(spacing: 10) {
             Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
-            Text("本次已生成 \(doneCount) 张 Live 图，去相册里长按查看。")
+            Text(String(localized: "本次已生成 \(doneCount) 张 Live 图，去相册里长按查看。"))
                 .font(.subheadline)
             Spacer()
         }

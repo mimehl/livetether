@@ -50,7 +50,7 @@ struct RawConvertView: View {
                     ToolbarItem(placement: .principal) {
                         VStack(spacing: 1) {
                             Text(file.name).font(.footnote.weight(.semibold)).lineLimit(1)
-                            Text("拍摄时：\(shot.title)").font(.system(size: 9)).foregroundStyle(.secondary)
+                            Text(String(localized: "拍摄时：\(shot.title)")).font(.system(size: 9)).foregroundStyle(.secondary)
                         }
                     }
                 }
@@ -157,7 +157,7 @@ struct RawConvertView: View {
                 do {
                     try await app.renderConversionFull(sim: sim)
                     phase = .previewing
-                    app.toastText = "\(sim.title) 已存到相册"
+                    app.toastText = String(localized: "\(sim.title) 已存到相册")
                 } catch {
                     phase = .error(error.localizedDescription)
                 }
@@ -205,7 +205,7 @@ struct RawConvertView: View {
         if let camModel = app.currentCameraModel,
            let rafModel = RAWPreview.cameraModel(from: file.url),
            !rafModel.isEmpty, !rafModel.contains(camModel) {
-            phase = .error("这张 RAW 是 \(rafModel) 拍的，不是 \(camModel) 拍的。\n相机只能转换自己拍的 RAW。")
+            phase = .error(String(localized: "这张 RAW 是 \(rafModel) 拍的，不是 \(camModel) 拍的。\n相机只能转换自己拍的 RAW。"))
             return
         }
 

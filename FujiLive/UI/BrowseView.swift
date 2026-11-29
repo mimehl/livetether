@@ -148,7 +148,7 @@ struct BrowseView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Spacer()
-                Text("\(app.assets.count) 张可选")
+                Text(String(localized: "\(app.assets.count) 张可选"))
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }

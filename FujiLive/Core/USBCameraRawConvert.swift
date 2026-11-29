@@ -36,7 +36,7 @@ extension USBCameraSource {
                     progress: ((String) -> Void)? = nil) async throws -> Data {
         let d: Data
         do { d = try Data(contentsOf: url, options: .mappedIfSafe) }
-        catch { throw RawConversionError.underlying("读取 RAF 失败：\(error.localizedDescription)") }
+        catch { throw RawConversionError.underlying(String(localized: "读取 RAF 失败：\(error.localizedDescription)")) }
         return try await convertRAF(data: d, sim: sim, progress: progress)
     }
 
@@ -193,7 +193,7 @@ extension USBCameraSource {
         }
         state.baselineHandles = (try? await objectHandles()) ?? []
 
-        progress?("渲染 · \(sim.title)")
+        progress?(String(localized: "渲染 · \(sim.title)"))
         return try await _triggerConversion(sim: sim, fullResolution: fullResolution, state: &state)
     }
 

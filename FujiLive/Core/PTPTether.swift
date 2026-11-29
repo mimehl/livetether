@@ -312,7 +312,7 @@ enum PTPTether {
         case AFStatus.focused: return "2 已合焦"
         case AFStatus.failed: return "3 未合焦"
         case AFStatus.ready: return "4 就绪"
-        default: return "\(value) 未知"
+        default: return String(localized: "\(value) 未知")
         }
     }
 
@@ -433,30 +433,30 @@ struct PTPDeviceInfo {
     /// 解成一堆卡纳达文、蒙古文、私用区字符，直接拼进报告就是满屏乱码。
     var summary: [String] {
         var out: [String] = []
-        out.append("标准版本 \(standardVersion)")
+        out.append(String(localized: "标准版本 \(standardVersion)"))
         out.append(String(format: "VendorExtensionID 0x%08X%@",
                           vendorExtensionID,
                           isFujiVendor ? "（判定为富士）" : ""))
-        out.append("VendorExtension 版本 \(vendorExtensionVersion)")
-        out.append("VendorExtension 描述「\(PTPTether.displaySafe(vendorExtensionDesc, limit: 40))」")
+        out.append(String(localized: "VendorExtension 版本 \(vendorExtensionVersion)"))
+        out.append(String(localized: "VendorExtension 描述「\(PTPTether.displaySafe(vendorExtensionDesc, limit: 40))」"))
         out.append("FunctionalMode \(functionalMode)")
         out.append("支持操作 \(operations.count) 个\(operations.isEmpty ? "" : "：" + operations.map { String(format: "0x%04X", $0) }.joined(separator: " "))")
-        out.append("支持属性 \(deviceProperties.count) 个")
-        out.append("事件 \(events.count) 个")
+        out.append(String(localized: "支持属性 \(deviceProperties.count) 个"))
+        out.append(String(localized: "事件 \(events.count) 个"))
 
         let maker = PTPTether.displaySafe(manufacturer)
         let modelName = PTPTether.displaySafe(model)
         let fw = PTPTether.displaySafe(deviceVersion)
         let sn = PTPTether.displaySafe(serialNumber)
         if !maker.isEmpty || !modelName.isEmpty || !fw.isEmpty || !sn.isEmpty {
-            out.append("厂商「\(maker)」机型「\(modelName)」固件「\(fw)」序列号「\(sn)」")
+            out.append(String(localized: "厂商「\(maker)」机型「\(modelName)」固件「\(fw)」序列号「\(sn)」"))
         } else {
-            out.append("厂商/机型字段：解不出可读内容（数组长度语义为\(lengthSemantics)，已跳过）")
+            out.append(String(localized: "厂商/机型字段：解不出可读内容（数组长度语义为\(lengthSemantics)，已跳过）"))
         }
         if lengthSemantics != "字节数" {
-            out.append("提示：AUINT16 的长度字段按「\(lengthSemantics)」解释才对齐 —— 该机身不符合 ISO 15740 的字面规定")
+            out.append(String(localized: "提示：AUINT16 的长度字段按「\(lengthSemantics)」解释才对齐 —— 该机身不符合 ISO 15740 的字面规定"))
         }
-        if let t = truncatedAt { out.append("⚠️ 数据在这里断掉：\(t)") }
+        if let t = truncatedAt { out.append(String(localized: "⚠️ 数据在这里断掉：\(t)")) }
         return out
     }
 }
@@ -544,7 +544,7 @@ extension PTPTether {
 
         private mutating func need(_ n: Int, _ what: String) -> Bool {
             guard pos + n <= data.count else {
-                if failure == nil { failure = "\(what)（偏移 \(pos)，剩余 \(Swift.max(0, data.count - pos)) 字节）" }
+                if failure == nil { failure = String(localized: "\(what)（偏移 \(pos)，剩余 \(Swift.max(0, data.count - pos)) 字节）") }
                 return false
             }
             return true
@@ -592,12 +592,12 @@ extension PTPTether {
         mutating func array16() -> (operations: [UInt16], byteCount: Int)? {
             let raw = Int(u32())
             guard raw >= 0 else {
-                if failure == nil { failure = "array16 长度非法（\(raw)）" }
+                if failure == nil { failure = String(localized: "array16 长度非法（\(raw)）") }
                 return nil
             }
             let byteCount = countIsElements ? raw * 2 : raw
             guard byteCount % 2 == 0 else {
-                if failure == nil { failure = "array16 长度非法（\(raw)）" }
+                if failure == nil { failure = String(localized: "array16 长度非法（\(raw)）") }
                 return nil
             }
             guard need(byteCount, "array16") else { return nil }

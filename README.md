@@ -124,7 +124,7 @@ Reports for other bodies are the most useful contribution this project can recei
 
 ## Languages
 
-English and Simplified Chinese (简体中文). The UI ships as a String Catalog ([`FujiLive/Localizable.xcstrings`](FujiLive/Localizable.xcstrings), 596 entries) with Chinese as the source language.
+English and Simplified Chinese (简体中文). The UI ships as a String Catalog ([`FujiLive/Localizable.xcstrings`](FujiLive/Localizable.xcstrings), 786 entries — 203 of them carry `%@` / `%lld` format specifiers) with Chinese as the source language.
 
 | English | 中文 |
 |---|---|
@@ -133,7 +133,8 @@ English and Simplified Chinese (简体中文). The UI ships as a String Catalog 
 Adding a language means adding one column in the catalog — no code changes. Two notes if you do:
 
 * Strings that come back as `String` (enum titles, error descriptions, toast text) are wrapped in `String(localized:)`; SwiftUI `Text("…")` literals are picked up automatically because the Chinese text is the key.
-* Interpolated strings are intentionally still Chinese-only in a few dynamic messages (they need format-specifier conversion); see CONTRIBUTING.
+* Interpolated strings become format keys — `String(localized: "第 \(n) 张")` looks up `"第 %lld 张"`. Swift picks the specifier from the argument type (`%@` for String, `%lld` for Int, `%lf` for Double), so translations must preserve the specifiers exactly.
+* 11 messages with nested expressions (e.g. `\(ids.joined(separator: ", "))`) are deliberately left as plain interpolations — a format key cannot represent them — so they stay Chinese.
 
 ## Privacy
 

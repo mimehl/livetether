@@ -50,7 +50,7 @@ struct CameraCardView: View {
                 importBar
             }
         }
-        .alert("有 \(lastFailures.count) 个导入失败", isPresented: $showFailures) {
+        .alert(String(localized: "有 \(lastFailures.count) 个导入失败"), isPresented: $showFailures) {
             Button("知道了", role: .cancel) {}
         } message: {
             Text(lastFailures.prefix(3).joined(separator: "\n"))
@@ -155,7 +155,7 @@ struct CameraCardView: View {
             } label: {
                 HStack(spacing: 6) {
                     if importing { ProgressView().tint(.white) }
-                    Text(importing ? "导入中…" : "导入 \(selected.count) 个到相册")
+                    Text(importing ? "导入中…" : String(localized: "导入 \(selected.count) 个到相册"))
                         .fontWeight(.semibold)
                 }
                 .padding(.horizontal, 16).padding(.vertical, 11)

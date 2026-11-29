@@ -49,7 +49,7 @@ struct WiFiCamera: Identifiable, Equatable {
     var subtitle: String {
         var parts: [String] = [host]
         if !name.isEmpty, name != model { parts.append(name) }
-        if let reportedPort { parts.append("端口 \(reportedPort)") }
+        if let reportedPort { parts.append(String(localized: "端口 \(reportedPort)")) }
         return parts.joined(separator: " · ")
     }
 }

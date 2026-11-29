@@ -41,9 +41,9 @@ final class FujiCameraClient: ObservableObject {
             switch self {
             case .idle:               return "未连接"
             case .connecting:         return "连接中…"
-            case .handshaking(let s): return "握手：\(s)"
+            case .handshaking(let s): return String(localized: "握手：\(s)")
             case .ready:              return "已连接"
-            case .failed(let s):      return "连接失败：\(s)"
+            case .failed(let s):      return String(localized: "连接失败：\(s)")
             }
         }
 
@@ -92,7 +92,7 @@ final class FujiCameraClient: ObservableObject {
                     self.connection?.clearFailureHandler()
                     self.connection?.close()
                     self.connection = nil
-                    self.state = .failed("连接中断：\(error.localizedDescription)")
+                    self.state = .failed(String(localized: "连接中断：\(error.localizedDescription)"))
                     DebugLog.shared.add("Wi-Fi 连接中断：\(error.localizedDescription)")
                 }
             })
@@ -159,7 +159,7 @@ final class FujiCameraClient: ObservableObject {
         try await conn.send(PTPIPFrame(index: 1, type: FujiOp.singlePart.rawValue, id: mode2ID,
                                        payload: Data([0x24, 0xdf, 0x00, 0x00])))
         let settings = try await readFrame(conn, timeout: 8, step: "remote mode 响应 1")
-        cameraInfo = "设置项 \(settings.payload.count) 字节"
+        cameraInfo = String(localized: "设置项 \(settings.payload.count) 字节")
         _ = try await readFrame(conn, timeout: 8, step: "remote mode 响应 2")
 
         // 5. two-part 24 df 00 00 → ff 00 02 00
@@ -178,7 +178,7 @@ final class FujiCameraClient: ObservableObject {
         let capsID = makeID()
         try await conn.send(PTPIPFrame(index: 1, type: FujiOp.capabilities.rawValue, id: capsID))
         let caps = try await readFrame(conn, timeout: 8, step: "capabilities")
-        cameraInfo = "能力表 \(caps.payload.count) 字节"
+        cameraInfo = String(localized: "能力表 \(caps.payload.count) 字节")
         _ = try await readFrame(conn, timeout: 8, step: "capabilities 追加")
 
         // 7. camera remote
@@ -234,7 +234,7 @@ final class FujiCameraClient: ObservableObject {
         let frame = try await readDataResponse(conn, matchingID: messageID, step: "imageInfo(\(index))")
         let objectID = frame.leUInt32(8)
         guard objectID != 0 else {
-            throw FujiError.malformedFrame("序号 \(index) 的 objectID 解析为 0，可能是新固件改了字段位置")
+            throw FujiError.malformedFrame(String(localized: "序号 \(index) 的 objectID 解析为 0，可能是新固件改了字段位置"))
         }
         return ImageInfo(index: index, objectID: objectID)
     }
@@ -286,7 +286,7 @@ final class FujiCameraClient: ObservableObject {
             group.addTask { try await conn.readFrame() }
             group.addTask {
                 try await Task.sleep(nanoseconds: UInt64(timeout * 1_000_000_000))
-                throw FujiError.handshakeStep(step, "等待相机响应超时（\(Int(timeout))s）")
+                throw FujiError.handshakeStep(step, String(localized: "等待相机响应超时（\(Int(timeout))s）"))
             }
             defer { group.cancelAll() }
             guard let result = try await group.next() else { throw FujiError.cancelled }
@@ -299,12 +299,12 @@ final class FujiCameraClient: ObservableObject {
         let frame = try await readFrame(conn, timeout: 8, step: step)
         if frame.isSuccessAck, frame.id == id { return }
         if frame.isSuccessAck {
-            throw FujiError.handshakeStep(step, "回执 id 不匹配（期望 \(id)，收到 \(frame.id)）")
+            throw FujiError.handshakeStep(step, String(localized: "回执 id 不匹配（期望 \(id)，收到 \(frame.id)）"))
         }
         // 非回执帧：可能是异步事件，再等一帧
         let second = try await readFrame(conn, timeout: 8, step: step + " 重试")
         guard second.isSuccessAck else {
-            throw FujiError.handshakeStep(step, "未拿到成功回执，收到 \(second.debugDescription)")
+            throw FujiError.handshakeStep(step, String(localized: "未拿到成功回执，收到 \(second.debugDescription)"))
         }
     }
 

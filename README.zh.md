@@ -554,7 +554,7 @@ iPhone 12 及以上实测（1440 长边 / 2 秒 / 30fps = 60 帧）：
 
 ## 8.5 多语言
 
-界面支持**英文 / 简体中文**，用标准 String Catalog 管理（[`FujiLive/Localizable.xcstrings`](FujiLive/Localizable.xcstrings)，596 条，源语言为中文）。
+界面支持**英文 / 简体中文**，用标准 String Catalog 管理（[`FujiLive/Localizable.xcstrings`](FujiLive/Localizable.xcstrings)，786 条，其中 203 条带 `%@` / `%lld` 格式符，源语言为中文）。
 
 | English | 中文 |
 |---|---|
@@ -563,7 +563,8 @@ iPhone 12 及以上实测（1440 长边 / 2 秒 / 30fps = 60 帧）：
 新增语言只要在 Catalog 里加一列，不用改代码。两个注意点：
 
 - 枚举标题、错误描述、toast 这类返回 `String` 的文案已用 `String(localized:)` 包裹；SwiftUI 的 `Text("…")` 字面量会被自动收录（中文本身就是 key）。
-- 带插值的动态文案暂时仍是中文（需要转 `%@` 一类格式符），见 CONTRIBUTING。
+- 带插值的文案会变成格式 key：`String(localized: "第 \(n) 张")` 实际查的是 `"第 %lld 张"`。格式符由参数类型决定（String→`%@`、Int→`%lld`、Double→`%lf`），翻译时必须原样保留。
+- 11 条含嵌套表达式的文案（如 `\(ids.joined(separator: ", "))`）仍保留普通插值（格式 key 表达不了），这部分在英文界面下会显示中文。
 
 ---
 
