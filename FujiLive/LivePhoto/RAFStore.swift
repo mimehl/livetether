@@ -61,7 +61,7 @@ enum RAFStore {
         let stem = (name as NSString).deletingPathExtension
         let ext = (name as NSString).pathExtension
         let suffix = ext.isEmpty ? "RAF" : ext
-        let base = stem.isEmpty ? "FUJI_\(Int(Date().timeIntervalSince1970))" : stem
+        let base = stem.isEmpty ? "LIVE_\(Int(Date().timeIntervalSince1970))" : stem
         var candidate = "\(base).\(suffix)"
         var n = 2
         while fm.fileExists(atPath: directory.appendingPathComponent(candidate).path) {

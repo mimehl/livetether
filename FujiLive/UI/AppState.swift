@@ -2240,7 +2240,7 @@ final class AppState: ObservableObject {
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
 
-        let filename = name ?? "FUJI_\(Int(Date().timeIntervalSince1970)).jpg"
+        let filename = name ?? "LIVE_\(Int(Date().timeIntervalSince1970)).jpg"
         let url = dir.appendingPathComponent(filename)
         try outcome.data.write(to: url, options: .atomic)
 
@@ -2310,7 +2310,7 @@ final class AppState: ObservableObject {
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: dir) }
 
-        let filename = name ?? "FUJI_\(Int(Date().timeIntervalSince1970)).jpg"
+        let filename = name ?? "LIVE_\(Int(Date().timeIntervalSince1970)).jpg"
         let url = dir.appendingPathComponent(filename)
         try data.write(to: url, options: .atomic)
 

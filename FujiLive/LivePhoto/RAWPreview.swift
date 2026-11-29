@@ -70,7 +70,7 @@ enum RAWPreview {
     static func jpegName(from rawName: String) -> String {
         let stem = (rawName as NSString).deletingPathExtension
         return stem.isEmpty
-            ? "FUJI_\(Int(Date().timeIntervalSince1970)).JPG"
+            ? "LIVE_\(Int(Date().timeIntervalSince1970)).JPG"
             : stem + ".JPG"
     }
 
@@ -80,7 +80,7 @@ enum RAWPreview {
         if isRawName(name) { return name }
         let stem = (name as NSString).deletingPathExtension
         if stem.isEmpty || stem.uppercased() == "OBJECT" {
-            return "FUJI_\(Int(Date().timeIntervalSince1970)).RAF"
+            return "LIVE_\(Int(Date().timeIntervalSince1970)).RAF"
         }
         return stem + ".RAF"
     }

@@ -4013,6 +4013,23 @@
         }
       }
     },
+    "品牌标": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brand mark"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "品牌标"
+          }
+        }
+      }
+    },
     "四周留白，最克制": {
       "extractionState": "manual",
       "localizations": {
@@ -4723,23 +4740,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "富士厂商扩展（VendorExtensionID=0x0E 或描述含 fujifilm）：%@"
-          }
-        }
-      }
-    },
-    "富士字标": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fujifilm wordmark"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "富士字标"
           }
         }
       }
@@ -9555,19 +9555,19 @@
         }
       }
     },
-    "白底居中品牌标 + Shot on，官方发布味": {
+    "白底居中品牌标 + Shot on，发布感": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Centered brand mark on white + Shot on, press-release look"
+            "value": "Centered brand mark on white + Shot on, release-day look"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "白底居中品牌标 + Shot on，官方发布味"
+            "value": "白底居中品牌标 + Shot on，发布感"
           }
         }
       }

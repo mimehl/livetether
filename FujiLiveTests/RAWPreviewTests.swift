@@ -39,7 +39,7 @@ final class RAWPreviewTests: XCTestCase {
         XCTAssertEqual(RAWPreview.jpegName(from: "DSCF0001"), "DSCF0001.JPG")
 
         let fallback = RAWPreview.jpegName(from: "")
-        XCTAssertTrue(fallback.hasPrefix("FUJI_"))
+        XCTAssertTrue(fallback.hasPrefix("LIVE_"))
         XCTAssertTrue(fallback.hasSuffix(".JPG"))
     }
 
@@ -48,7 +48,7 @@ final class RAWPreviewTests: XCTestCase {
         XCTAssertEqual(RAWPreview.rafName(from: "DSCF0001.JPG"), "DSCF0001.RAF")
 
         let fallback = RAWPreview.rafName(from: "OBJECT.BIN")
-        XCTAssertTrue(fallback.hasPrefix("FUJI_"))
+        XCTAssertTrue(fallback.hasPrefix("LIVE_"))
         XCTAssertTrue(fallback.hasSuffix(".RAF"))
     }
 

@@ -39,7 +39,7 @@ enum WatermarkStyle: String, CaseIterable, Identifiable, Codable {
         switch self {
         case .minimal:  return String(localized: "极简单行")
         case .bar:      return String(localized: "信息条")
-        case .brand:    return String(localized: "富士字标")
+        case .brand:    return String(localized: "品牌标")
         case .polaroid: return String(localized: "拍立得")
         case .card:     return String(localized: "EXIF 卡片")
         case .gallery:  return String(localized: "画廊白框")
@@ -52,7 +52,7 @@ enum WatermarkStyle: String, CaseIterable, Identifiable, Codable {
         switch self {
         case .minimal:  return String(localized: "角上一行小字，最不打扰")
         case .bar:      return String(localized: "半透明黑条 + 等宽白字，两行")
-        case .brand:    return String(localized: "白底居中品牌标 + Shot on，官方发布味")
+        case .brand:    return String(localized: "白底居中品牌标 + Shot on，发布感")
         case .polaroid: return String(localized: "下方留白边，签名居中")
         case .card:     return String(localized: "照片下独立信息卡，作品标签")
         case .gallery:  return String(localized: "四周留白，最克制")
@@ -187,7 +187,7 @@ struct WatermarkSettings: Codable, Equatable {
 
     /// 打开水印但没勾任何一项时，至少把机型画上，否则等于没开。
     /// 日期戳版式例外：它的全部内容就是日期，不看开关。
-    /// 富士字标同理：logo 本身就是内容。
+    /// 品牌标同理：logo 本身就是内容。
     var hasAnyContent: Bool {
         if style == .date || style == .brand { return true }
         return showCamera || showExposure || showDate || showFilmSim || showPlace || !signature.isEmpty
@@ -941,7 +941,7 @@ enum WatermarkRenderer {
         }
     }
 
-    /// 富士字标（官方发布卡版式，照着 fujistyle 类 App 的成品排的）：
+    /// 品牌标版式（发布卡风格）：
     /// 照片下方一条白带，居中依次是品牌标、「Shot on 机型」、镜头+胶片模拟、
     /// （可选）参数·日期·签名小字行。
     ///
@@ -1015,8 +1015,7 @@ enum WatermarkRenderer {
                 } else {
                     drawFallbackWordmark(topY: y, cap: logoRowHeight,
                                      centerX: canvas.width / 2,
-                                     ink: UIColor.black.withAlphaComponent(0.92),
-                                     in: ctx)
+                                     ink: UIColor.black.withAlphaComponent(0.92))
                 }
             })
 
@@ -1079,11 +1078,17 @@ enum WatermarkRenderer {
 
     /// 没有品牌图时的手绘字标（中性的占位样式，不代表任何厂商商标）。
     /// 全部尺寸按 cap 高度取比例，放大缩小不变形。
+    /// 没有用户品牌图时的中性字标。
+    ///
+    /// 刻意**不绘制任何厂商的图形标识**（字标、红点等都属于厂商商标）。
+    /// 用户想用自己的品牌标，把 PNG 放到 App 沙盒的 `Documents/BrandLogo.png` 即可；
+    /// 没放就用 App 自己的名字，功能不受影响。
     private static func drawFallbackWordmark(topY: CGFloat, cap: CGFloat,
-                                         centerX: CGFloat,
-                                         ink: UIColor,
-                                         in ctx: CGContext) {
-        // 特粗系统字体最接近 logo 的字重。先估 pointSize，再按真实 capHeight 校准一轮。
+                                            centerX: CGFloat,
+                                            ink: UIColor) {
+        let name = (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String)
+            .flatMap { $0.isEmpty ? nil : $0 } ?? "LiveTether"
+
         var size = cap / 0.70
         var f = UIFont.systemFont(ofSize: size, weight: .black)
         size *= cap / f.capHeight
@@ -1092,48 +1097,11 @@ enum WatermarkRenderer {
         let attrs: [NSAttributedString.Key: Any] = [
             .font: f,
             .foregroundColor: ink,
-            .kern: -cap * 0.015,     // logo 的字距比正常排版略紧
+            .kern: -cap * 0.01,
         ]
-        let left = ("FUJ" as NSString).size(withAttributes: attrs).width
-        let right = ("FILM" as NSString).size(withAttributes: attrs).width
-
-        let stemW = cap * 0.215
-        let stemGap = cap * 0.032
-        let total = left + stemGap + stemW + stemGap + right
-
-        // 文字 .draw(at:) 的 y 是 ascender 顶部；基线 = topY + ascender
-        let baseline = topY + f.ascender
-        let x0 = centerX - total / 2
-
-        ink.setFill()
-
-        // FUJ
-        ("FUJ" as NSString).draw(at: CGPoint(x: x0, y: topY), withAttributes: attrs)
-
-        // i 的短竖笔（约为大写字高的一半多，落基线上）
-        var x = x0 + left + stemGap
-        let stemH = cap * 0.62
-        ctx.fill(CGRect(x: x, y: baseline - stemH, width: stemW, height: stemH))
-
-        // 红点：右上斜的平行四边形，悬在竖笔上方。这是整个 logo 唯一的彩色。
-        let fujiRed = UIColor(red: 0.86, green: 0.03, blue: 0.14, alpha: 1.0)
-        let dotH = cap * 0.26
-        let dotBottom = baseline - stemH - cap * 0.04
-        let slant = cap * 0.15
-        let dx = x
-        let path = UIBezierPath()
-        path.move(to: CGPoint(x: dx + slant, y: dotBottom))
-        path.addLine(to: CGPoint(x: dx + stemW + slant, y: dotBottom))
-        path.addLine(to: CGPoint(x: dx + stemW, y: dotBottom - dotH))
-        path.addLine(to: CGPoint(x: dx, y: dotBottom - dotH))
-        path.close()
-        fujiRed.setFill()
-        path.fill()
-
-        // FILM
-        x += stemW + stemGap
-        ink.setFill()
-        ("FILM" as NSString).draw(at: CGPoint(x: x, y: topY), withAttributes: attrs)
+        let width = (name as NSString).size(withAttributes: attrs).width
+        (name as NSString).draw(at: CGPoint(x: centerX - width / 2, y: topY),
+                                withAttributes: attrs)
     }
 
     /// EXIF 卡片：照片下方一块独立白卡，像画廊作品标签。
