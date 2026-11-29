@@ -1,7 +1,6 @@
 # LiveTether
 
-<!-- Replace <owner> with your GitHub account after pushing, then delete this comment. -->
-![CI](https://github.com/<owner>/livetether/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/mimehl/livetether/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Platform](https://img.shields.io/badge/iOS-17%2B-black)
 
