@@ -1,5 +1,10 @@
 # LiveTether
 
+<!-- Replace <owner> with your GitHub account after pushing, then delete this comment. -->
+![CI](https://github.com/<owner>/livetether/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![Platform](https://img.shields.io/badge/iOS-17%2B-black)
+
 **Talk to a Fujifilm X-series camera over USB-C from an iPhone — and turn what you shoot into Live Photos, without an account or a network connection.**
 
 English | [中文](README.zh.md)
