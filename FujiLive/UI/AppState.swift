@@ -2092,7 +2092,7 @@ final class AppState: ObservableObject {
             // 三个条件哪个没过都要留痕。上次排查时这里完全静默，
             // 日志里只有「轮询到 2 个文件」，看不出为什么没回传。
             DebugLog.shared.add("USB 新文件 \(asset.name) 未自动处理："
-                                + String(localized: "开关=\(autoImportFromBody) 通道=\(transport) 忙=\(isBusy)"))
+                                + "开关=\(autoImportFromBody) 通道=\(transport) 忙=\(isBusy)")
             toastText = asset.isVideo
                 ? String(localized: "相机里多了一段 \(asset.name)，点它可以转 Live 图")
                 : String(localized: "相机里多了一张 \(asset.name)")

@@ -10,7 +10,9 @@ on:
 jobs:
   test:
     name: Build & test (simulator)
-    runs-on: macos-15
+    # 项目用到 iOS 27 SDK 的签名（ICDevice.requestOpenSession 在 SDK 27 导入为
+    # async throws），所以 CI 必须跑在带 Xcode 27 的镜像上。
+    runs-on: xcode-27
     timeout-minutes: 30
 
     steps:

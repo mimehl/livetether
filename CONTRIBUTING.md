@@ -19,6 +19,8 @@ and patches focused.
 open FujiLive.xcodeproj
 ```
 
+0. Requires **Xcode 27 or newer** — the project uses iOS 27 SDK signatures
+   (`requestOpenSession()` is imported as `async throws`).
 1. Select the `FujiLive` target → Signing & Capabilities → *Automatically
    manage signing*, choose your own team.
 2. Change `PRODUCT_BUNDLE_IDENTIFIER` (`com.livetether.app`) to something

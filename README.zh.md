@@ -17,7 +17,7 @@
 
 | | |
 |---|---|
-| 语言 / 框架 | SwiftUI，iOS 17+，Xcode 16+ |
+| 语言 / 框架 | SwiftUI，iOS 17+，Xcode 27+ |
 | 相机通道 | 主：USB-C（Apple `ImageCaptureCore`）；备：Wi-Fi PTP-IP（192.168.0.1:55740） |
 | 第三方依赖 | 无 |
 | 测试 | 72 个，无外部素材 |

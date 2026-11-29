@@ -450,7 +450,7 @@ final class USBCameraSource: NSObject {
               !fresh.isVideo else {
             let fresh = rebuilt.first(where: { !before.contains($0.id) })
             DebugLog.shared.add("USB 轮询：新文件 \(fresh?.name ?? "?") 未自动处理"
-                                + String(localized: "（视频=\(fresh?.isVideo ?? false) 已处理过=\(fresh?.id == lastAutoImportedID)）"))
+                                + "（视频=\(fresh?.isVideo ?? false) 已处理过=\(fresh?.id == lastAutoImportedID)）")
             return
         }
 

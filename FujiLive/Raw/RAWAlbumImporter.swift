@@ -74,18 +74,15 @@ enum RAWAlbumImporter {
         return RAWPreview.isRawName(filename(of: resource))
     }
 
+    /// 只用 iOS 17 就存在的 API：`contentType`（iOS 26）与 `filename`（iOS 27）
+    /// 在旧 SDK 上编不过，而这两个新属性只是 `uniformTypeIdentifier` /
+    /// `originalFilename` 的替代写法，没有额外能力。
     private static func contentType(of resource: PHAssetResource) -> UTType? {
-        if #available(iOS 26.0, *) {
-            return resource.contentType
-        }
-        return UTType(resource.uniformTypeIdentifier)
+        UTType(resource.uniformTypeIdentifier)
     }
 
     private static func filename(of resource: PHAssetResource) -> String {
-        if #available(iOS 27.0, *) {
-            return resource.filename ?? ""
-        }
-        return resource.originalFilename
+        resource.originalFilename
     }
 
     static func displayName(of asset: PHAsset) -> String {

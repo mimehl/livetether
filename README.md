@@ -78,7 +78,7 @@ The preview is also rendered by the camera (thumbnail mode), so what you see whi
 ## Requirements
 
 * iPhone with USB-C (15 / 16 / 17 series), iOS 17+
-* Xcode 16+ to build
+* Xcode 27+ to build (the project uses iOS 27 SDK signatures)
 * A Fujifilm X-series body with **USB RAW CONV./BACKUP RESTORE** mode for the film-simulation feature, and **USB TETHER SHOOTING AUTO** or **USB CARD READER** for the rest
 * A **data** cable (charge-only cables expose no PTP interface — this trips people up constantly)
 
