@@ -48,7 +48,7 @@ open FujiLive.xcodeproj
 ```
 
 1. 选中 `FujiLive` target → **Signing & Capabilities** → 勾上 *Automatically manage signing*，Team 选你自己的 Apple ID（免费账号即可）。工程里**不写死 Team**，第一次打开由你选，换机器不会因为别人家的 Team ID 报签名错误。
-2. Bundle Identifier 目前是 `com.zhangfengxiang.fujilive`，如果被别人占用，改成 `com.你的名字.fujilive`。
+2. Bundle Identifier 默认是 `com.livetether.app`，如果被别人占用，改成 `com.你的名字.livetether`。
 3. 插上 iPhone，选设备，⌘R。
 
 **必须真机。** 模拟器没有到相机的 USB / Wi-Fi 链路，也写不了相册的配对资源。
