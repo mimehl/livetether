@@ -4,6 +4,8 @@
 
 English | [中文](README.zh.md)
 
+![LiveTether screens](docs/images/screens.png)
+
 ---
 
 This is an independent, non-official app. It is not affiliated with, endorsed by, or sponsored by FUJIFILM Corporation. "FUJIFILM" and camera model names are used only descriptively, to say which cameras this software can talk to. See [NOTICE](NOTICE).
@@ -40,6 +42,8 @@ Shoot RAW, then decide the film simulation later — rendered by the camera itse
 0x1007 GetObjectHandles  →  0x1009 GetObject  →  JPEG
 ```
 
+![PTP sequence](docs/images/ptp-flow.png)
+
 Because only the simulation cell is touched, the rest of the recipe (dynamic range, tone curve, white balance shift, grain, Color Chrome) stays exactly as shot.
 
 Measured on an X-M5: ~1.5 s upload + ~0.7 s render per frame. Re-rendering the *same* simulation reproduces the camera's own embedded JPEG to within a mean absolute difference of **0.32/255**.
@@ -48,9 +52,15 @@ The preview is also rendered by the camera (thumbnail mode), so what you see whi
 
 ## Screens
 
-| Capture | Library | RAW |
-|---|---|---|
-| USB/Wi-Fi transport, shot mode (Live Photo / developed / original), auto-import from the camera shutter | Three segments: camera card import, video → Live Photo, RAW post-processing | Pick a RAF, preview via the camera, save full size; batch conversion |
+![Walkthrough](docs/images/walkthrough.gif)
+
+| Screen | What it is |
+|---|---|
+| Capture | Transport (USB/Wi-Fi), shot mode (Live Photo / developed / original), auto-import when the camera shutter is pressed |
+| Library · Camera card | Select files on the card and import them as-is |
+| Library · Video → Live | Auto (preset) or manual trimming into a Live Photo |
+| Library · RAW | RAF list, camera-rendered preview, single or batch simulation switch |
+| Settings | Presets, watermark, video defaults, diagnostics, storage |
 
 ## Technical notes
 
@@ -119,6 +129,21 @@ No network, no account, no telemetry. The app only *adds* to the photo library �
 ## License
 
 MIT — see [LICENSE](LICENSE). Third-party provenance and protocol sources are listed in [NOTICE](NOTICE).
+
+## Recording a real demo (2 minutes, needs the camera)
+
+The GIF above is the simulator UI. The part that needs hardware — plugging the camera in and watching the simulation change — has to be filmed on a device. A storyboard that works well:
+
+| Shot | Length | What to show |
+|---|---|---|
+| 1 | 3 s | Camera USB mode set to `USB TETHER SHOOTING AUTO`, cable plugged into the iPhone |
+| 2 | 4 s | App → Capture, tap Connect; camera appears as connected |
+| 3 | 5 s | Press the shutter **on the camera**; the photo appears in the app card, then open Photos and **long-press** it — motion plays |
+| 4 | 6 s | Switch camera USB mode to `USB RAW CONV./BACKUP RESTORE`, replug; Library → RAW, pick the RAF, swipe simulations: each one previews in ~0.4 s |
+| 5 | 5 s | Tap Save; show the full-size result in Photos, compare with the embedded JPEG |
+| 6 | 3 s | Settings → Storage: show the local footprint and "clear cache" |
+
+Screen-record on iPhone (Control Center) and trim; 25–30 s total is enough. Keep the camera menu visible in shot 1 — that is the step people get wrong.
 
 ## Contributing
 

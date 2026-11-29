@@ -10,17 +10,29 @@ struct RootView: View {
     @StateObject private var app = AppState()
     @Environment(\.scenePhase) private var scenePhase
 
+    /// 截图/演示用（仅 DEBUG 构建有效，见 DemoSupport）
+    @State private var tab: Int = {
+        #if DEBUG
+        return DemoSupport.initialTab ?? 0
+        #else
+        return 0
+        #endif
+    }()
+
     var body: some View {
         ZStack {
-            TabView {
+            TabView(selection: $tab) {
                 CaptureView()
                     .tabItem { Label("拍摄", systemImage: "camera.aperture") }
+                    .tag(0)
 
                 LibraryView()
                     .tabItem { Label("图库", systemImage: "photo.stack") }
+                    .tag(1)
 
                 SettingsView()
                     .tabItem { Label("设置", systemImage: "slider.horizontal.3") }
+                    .tag(2)
             }
             .tint(Color.fuji)
             .environmentObject(app)

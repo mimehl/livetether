@@ -18,7 +18,17 @@ struct LibraryView: View {
         case raw = "RAW 后期"
     }
 
-    @State private var scope: Scope = .card
+    @State private var scope: Scope = {
+        #if DEBUG
+        switch DemoSupport.initialScope {
+        case "video": return .video
+        case "raw":   return .raw
+        default:      return .card
+        }
+        #else
+        return .card
+        #endif
+    }()
     @State private var files: [RAFFile] = []
     @State private var selectedFile: RAFFile?
     @State private var showImporter = false
