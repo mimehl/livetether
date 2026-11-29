@@ -76,6 +76,13 @@ open FujiLive.xcodeproj
 
 1. Select the `FujiLive` target → Signing & Capabilities → *Automatically manage signing*, pick your team. A free Apple ID works.
 2. If `com.livetether.app` conflicts, change `PRODUCT_BUNDLE_IDENTIFIER`.
+
+   > Provisioning note: a brand-new bundle id needs Xcode to register an App ID
+   > with your account. If command-line builds fail with *"No profiles for
+   > 'com.livetether.app' were found"*, open the project in Xcode once (or build
+   > with `PRODUCT_BUNDLE_IDENTIFIER=com.yourname.livetether` on the command line)
+   > so the profile can be created.
+
 3. Plug in a device and run. **A real device is required** — the simulator has no camera link and cannot write paired Live Photo resources.
 
 Test suite:
