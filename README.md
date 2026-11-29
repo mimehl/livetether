@@ -1,0 +1,118 @@
+# LiveTether
+
+**Talk to a Fujifilm X-series camera over USB-C from an iPhone — and turn what you shoot into Live Photos, without an account or a network connection.**
+
+English | [中文](README.zh.md)
+
+---
+
+This is an independent, non-official app. It is not affiliated with, endorsed by, or sponsored by FUJIFILM Corporation. "FUJIFILM" and camera model names are used only descriptively, to say which cameras this software can talk to. See [NOTICE](NOTICE).
+
+## Why this exists
+
+Two things are genuinely awkward today if you shoot Fujifilm and edit on an iPhone:
+
+1. **Tethering is wireless only.** The official app connects over Wi-Fi. It works, but it is not something you want for a long session, and no official path exists for USB on iPhone.
+2. **Changing film simulation after the fact needs a computer.** X RAW Studio hands the RAF back to the camera so the camera's own X-Processor renders it — but only on macOS/Windows. On iOS there was nothing.
+
+LiveTether does both over a plain USB-C cable. Everything runs on-device: no account, no cloud, no analytics, no network permission needed.
+
+## What it does
+
+### 1. USB-C tethering → photos land in the library immediately
+
+* Plug the camera in, set **USB TETHER SHOOTING AUTO**. Press the shutter on the camera (or in the app) — the photo is pulled over USB and saved to the photo library, with a **developed** still (constrained auto tone adjustment) or a **Live Photo**.
+* Fujifilm bodies do not record Live Photos. This app synthesises the motion: the still frame is used as the base, a 2-second slow camera move is rendered, both files are stamped with the same UUID (`MakerApple[17]` on the still, `com.apple.quicktime.content.identifier` on the movie) and submitted together as `.photo` + `.pairedVideo`.
+* The dynamic part is therefore a *camera move*, not the real moment before/after the shutter — the camera never recorded it. The app does not pretend otherwise.
+* Camera videos are different: the motion is real footage. The video path trims a 2–3 second window, writes a matching still, and injects the `still-image-time` metadata track so playback freezes on the right frame.
+
+### 2. In-camera RAW film simulation, on iOS
+
+Shoot RAW, then decide the film simulation later — rendered by the camera itself, not approximated with a filter.
+
+```
+0x900C SendObjectInfo   ObjectInfo { format: 0xF802, name: "FUP_FILE.dat" }
+0x900D SendObject2      the RAF bytes
+0x1015 GetDevicePropValue 0xD185   → 629-byte conversion profile
+        patch exactly 4 bytes: FilmSimulation at 0x201 + 7*4
+0x1016 SetDevicePropValue 0xD185   → write back (accepted at 629 or 632 bytes)
+0x1016 SetDevicePropValue 0xD183   → 1 = full size, 0 = 640×480 thumbnail
+0x1007 GetObjectHandles  →  0x1009 GetObject  →  JPEG
+```
+
+Because only the simulation cell is touched, the rest of the recipe (dynamic range, tone curve, white balance shift, grain, Color Chrome) stays exactly as shot.
+
+Measured on an X-M5: ~1.5 s upload + ~0.7 s render per frame. Re-rendering the *same* simulation reproduces the camera's own embedded JPEG to within a mean absolute difference of **0.32/255**.
+
+The preview is also rendered by the camera (thumbnail mode), so what you see while switching simulations is pixel-identical to what gets saved — no "preview looked different" surprise.
+
+## Screens
+
+| Capture | Library | RAW |
+|---|---|---|
+| USB/Wi-Fi transport, shot mode (Live Photo / developed / original), auto-import from the camera shutter | Three segments: camera card import, video → Live Photo, RAW post-processing | Pick a RAF, preview via the camera, save full size; batch conversion |
+
+## Technical notes
+
+* **USB transport** uses Apple's public `ImageCaptureCore` (`ICDeviceBrowser`, `requestSendPTPCommand`). No private API, no kernel extension, no MFi accessory requirement.
+* **PTP** containers and datasets are parsed by hand (`Core/PTPTether.swift`); two `AUINT16` length conventions are supported because the body does not follow ISO 15740 literally.
+* **Session hygiene matters**: an interrupted ImageCaptureCore session leaves the camera holding an open session, after which it is invisible until you unplug it. Every failure path closes the session explicitly.
+* **Live Photo pairing** writes the UUID pair and, for video-sourced Live Photos, a timed metadata track (`mdta/com.apple.quicktime.still-image-time`) written by re-muxing with `AVAssetReader`/`AVAssetWriter` — passthrough, no re-encode.
+* **Reconnect**: a single long-lived `ICDeviceBrowser` plus staged retries (1.5/4/8/12 s) so a sleeping or replugged camera comes back without manual intervention.
+* **No dependencies**: no SwiftPM packages, no CocoaPods, no binary frameworks.
+
+## Requirements
+
+* iPhone with USB-C (15 / 16 / 17 series), iOS 17+
+* Xcode 16+ to build
+* A Fujifilm X-series body with **USB RAW CONV./BACKUP RESTORE** mode for the film-simulation feature, and **USB TETHER SHOOTING AUTO** or **USB CARD READER** for the rest
+* A **data** cable (charge-only cables expose no PTP interface — this trips people up constantly)
+
+## Build
+
+```bash
+open FujiLive.xcodeproj
+```
+
+1. Select the `FujiLive` target → Signing & Capabilities → *Automatically manage signing*, pick your team. A free Apple ID works.
+2. If `com.livetether.app` conflicts, change `PRODUCT_BUNDLE_IDENTIFIER`.
+3. Plug in a device and run. **A real device is required** — the simulator has no camera link and cannot write paired Live Photo resources.
+
+Test suite:
+
+```bash
+xcodebuild test -project FujiLive.xcodeproj -scheme FujiLive \
+  -destination 'platform=iOS Simulator,name=iPhone 17'
+```
+
+72 tests, ~2 s. No fixture files: test videos and PTP datasets are generated in code.
+
+## Compatibility
+
+| Body | Tethering / Live Photo | In-camera simulation switch |
+|---|---|---|
+| X-M5 (fw 1.30) | verified | verified |
+| other X-Trans bodies | expected to work, untested | expected to work, untested |
+
+Reports for other bodies are the most useful contribution this project can receive. Please include body, firmware, USB mode, and the protocol log.
+
+## Known limitations
+
+* The synthesised "motion" in a Live Photo is a camera move, not recorded reality.
+* The camera only converts **RAF files it shot itself**; a foreign RAF is rejected with PTP error `0x2002`. The app checks the body model first to avoid uploading 55 MB for nothing.
+* USB modes are mutually exclusive: tethered shooting, card reading, and RAW conversion cannot be active at the same time. You switch modes on the camera.
+* Conversion depends on undocumented vendor behaviour verified on one body/firmware. **A firmware update can break it.**
+* RAW conversion is power hungry; the camera disables power saving in that mode. Batch conversion warns below 25% battery.
+* UI is Chinese only for now.
+
+## Privacy
+
+No network, no account, no telemetry. The app only *adds* to the photo library — it never reads or deletes existing photos. RAW archiving keeps the most recent 40 files inside the app sandbox; Settings → Storage can clear it at any time. See [SECURITY.md](SECURITY.md).
+
+## License
+
+MIT — see [LICENSE](LICENSE). Third-party provenance and protocol sources are listed in [NOTICE](NOTICE).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Most valuable: compatibility reports from bodies other than the X-M5.

@@ -1,0 +1,49 @@
+LiveTether — Third-party notices and provenance
+===============================================
+
+This project is NOT affiliated with, endorsed by, or sponsored by
+FUJIFILM Corporation. "FUJIFILM", "X Series", "X-Processor", and camera model
+names are trademarks of their respective owners and are used here only in a
+descriptive sense (to say which cameras this app can talk to).
+
+No vendor trademark artwork is bundled with this repository. The watermark
+"brand" layout draws a user-supplied image from the app sandbox
+(`Documents/BrandLogo.png`) or a neutral fallback wordmark.
+
+------------------------------------------------------------------
+Protocol knowledge
+------------------------------------------------------------------
+
+The camera communication in this project was written from publicly available
+reverse-engineering documentation and protocol specifications:
+
+  * ISO 15740 / CIPA DC-001 — Picture Transfer Protocol (PTP) container and
+    dataset formats. Public standard.
+  * libgphoto2 (https://github.com/gphoto/libgphoto2) — public source used as
+    reference for Fujifilm vendor opcodes and property IDs
+    (camlibs/ptp2/ptp.h). Licensed LGPL-2.1-or-later. No libgphoto2 source
+    code is included or linked in this project.
+  * ExifTool (https://exiftool.org) — Fujifilm MakerNote tag table used as
+    reference for film simulation / saturation tag IDs. Licensed under
+    Perl Artistic License / GPL. Not included in this project.
+  * pinpox/rawji (https://github.com/pinpox/rawji) — GPL-3.0. Used only as
+    documentation of the in-camera RAW conversion command sequence. No code
+    was copied; the Swift implementation here was written independently from
+    the protocol description.
+  * zgrimz/fujifilm-ptp-reference (https://github.com/zgrimz/fujifilm-ptp-reference)
+    — protocol reference notes and USB captures. Documentation only.
+  * Apple ImageCaptureCore, Core Image, AVFoundation, Photos — public iOS
+    frameworks. No private API is used.
+
+The in-camera RAW conversion feature relies on undocumented vendor behaviour.
+It was verified against one body (FUJIFILM X-M5) at a specific firmware
+version. Other bodies and firmware versions may differ. A firmware update can
+break the feature at any time.
+
+------------------------------------------------------------------
+Bundled code
+------------------------------------------------------------------
+
+This project has no third-party runtime dependencies: no Swift Package
+Manager packages, no CocoaPods, no binary frameworks. Everything under
+`FujiLive/` is original code.

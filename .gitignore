@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+
+# Swift Package Manager（本项目目前没有依赖，留着防以后引入）
+.build/
+.swiftpm/
+Package.resolved
+
+# 本地验证 / 临时产物
+.verify/
+*.log
+
+# 签名相关（不要提交个人证书与描述文件）
+*.mobileprovision
+*.p12
+# 本地构建产物 / 个人打包
+DerivedData/
+*.xcarchive
+*.ipa
+FujiLive-源码-*.zip

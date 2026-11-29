@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Build & test (simulator)
+    runs-on: macos-15
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available | head -20
+
+      - name: Pick a simulator
+        id: sim
+        run: |
+          # 优先用 iPhone 16 / 15 / 17，都没有就退到任意 iPhone
+          UDID=$(xcrun simctl list devices available -j \
+            | python3 -c '
+import json,sys
+d=json.load(sys.stdin)["devices"]
+cands=[]
+for runtime, devs in d.items():
+    if "iOS" not in runtime: continue
+    for x in devs:
+        n=x.get("name","")
+        if n.startswith("iPhone"): cands.append((runtime, n, x["udid"]))
+cands.sort()
+print(cands[-1][2] if cands else "")
+')
+          if [ -z "$UDID" ]; then echo "no iPhone simulator found"; exit 1; fi
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          echo "Using simulator $UDID"
+
+      - name: Test
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project FujiLive.xcodeproj \
+            -scheme FujiLive \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            CODE_SIGNING_ALLOWED=NO \
+            -collect-test-diagnostics never \
+            | tail -60
