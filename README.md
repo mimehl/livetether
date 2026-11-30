@@ -176,3 +176,7 @@ Screen-record on iPhone (Control Center) and trim; 25–30 s total is enough. Ke
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Most valuable: compatibility reports from bodies other than the X-M5.
+
+---
+
+If this solves a problem you have, a star helps other Fujifilm shooters find it — GitHub search is the only way most people discover projects like this.
